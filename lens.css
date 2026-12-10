@@ -116,7 +116,8 @@ html[lang=en] .brand{font-family:'Reem Kufi',sans-serif;font-weight:700;font-siz
 .screen .c{width:28px;height:28px}
 .screen .c.tl,.screen .c.tr{top:10px}.screen .c.bl,.screen .c.br{bottom:10px}
 .screen .c.tl,.screen .c.bl{left:10px}.screen .c.tr,.screen .c.br{right:10px}
-.screen img{width:100%;height:auto;border-radius:6px;transition:opacity .25s}
+/* one frame for every screen: wide ones fill it, the narrower cut view sits in the middle */
+.screen img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#0e0f11;border-radius:6px;transition:opacity .25s}
 .screen img.swap{opacity:0}
 .tabs{display:grid;gap:8px}
 .tabs button{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;text-align:start;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;transition:background .2s,border-color .2s}
@@ -145,13 +146,15 @@ html[lang=en] .brand{font-family:'Reem Kufi',sans-serif;font-weight:700;font-siz
 .vs-row>span{padding:18px 16px;font-size:16px}
 .vs-row>span:not(:first-child){text-align:center}
 .vs-head>span{font:400 12px/1 'Readex Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-block:16px}
-.vs-head .us{color:var(--paper)}
-.vs .us{background:rgba(255,75,79,.07)}
+.vs-head .us{color:var(--gold)}
+.vs .us{background:rgba(242,193,78,.06)}
 .vs .no{color:var(--dim);font-size:14px}
-.ok,.nope{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
-.ok{background:var(--paper)}
-.us .ok{background:var(--rec);box-shadow:0 0 12px rgba(255,75,79,.6)}
-.nope{border:1.5px solid var(--dim)}
+/* a tick for yes (gold in our column), a short dash for no */
+.ok,.nope{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;vertical-align:middle}
+.ok::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.us .ok{background:rgba(242,193,78,.14);box-shadow:inset 0 0 0 1px rgba(242,193,78,.45)}
+.us .ok::after{border-color:var(--gold)}
+.nope::after{content:"";width:12px;height:2px;border-radius:1px;background:var(--dim)}
 
 /* ---- install ---- */
 .install-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:60px;align-items:center}
