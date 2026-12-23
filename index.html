@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لقطة: احفظ آخر دقائق لعبك بزر</title>
-<meta name="description" content="مسجّل لقطات الألعاب لويندوز. زر واحد يحفظ آخر دقائق لعبك، وكل صوت لحاله. مجاني، عربي، وبدون إعلانات.">
+<title>لقطة: برنامج تسجيل الألعاب لويندوز</title>
+<meta name="description" content="لقطة تسجّل لعبك في الخلفية، وتحفظ آخر الدقائق لمن تضغط F8. المايك وديسكورد واللعبة كل واحد في مسار صوت. مجانية وبدون إعلانات.">
 <meta name="theme-color" content="#05090D">
 <link rel="canonical" href="https://ldo2x.github.io/laqta/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="لقطة: صارت؟ انحفظت.">
-<meta property="og:description" content="زر واحد يحفظ آخر دقائق لعبك. مجاني، عربي، وبدون إعلانات.">
+<meta property="og:title" content="لقطة: برنامج تسجيل الألعاب لويندوز">
+<meta property="og:description" content="اضغط F8 وتنحفظ آخر الدقائق من لعبك. مجانية وبدون إعلانات.">
 <meta property="og:url" content="https://ldo2x.github.io/laqta/">
 <meta property="og:image" content="https://ldo2x.github.io/laqta/card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"لقطة","alternateName":"Laqta","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["ar","en"],"softwareVersion":"0.33.0","downloadUrl":"https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe","url":"https://ldo2x.github.io/laqta/","image":"https://ldo2x.github.io/laqta/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
-<body data-en-title="Laqta: one key saves your last minutes of play">
+<body data-en-title="Laqta: game recorder for Windows">
 
 <header class="top">
   <a class="brand" href="./" aria-label="لقطة" data-en-label="Laqta"><span data-mark></span><span data-word></span></a>
@@ -36,10 +36,10 @@
 <section class="hero" id="hero">
   <video id="film" poster="media/hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="hero-in">
-    <h1><span data-en="It happened?">صارت؟</span> <span class="kept" data-en="It’s saved.">انحفظت.</span></h1>
-    <p data-en="Laqta records your game quietly. When something’s worth keeping, one key saves the last minutes.">لقطة تسجّل لعبك بهدوء. وإذا صار شي يستاهل، زر واحد يحفظ آخر الدقائق.</p>
+    <h1 data-en="Save the last <span class='kept'>5 minutes</span> of your game">احفظ آخر <span class="kept">5 دقائق</span> من لعبك</h1>
+    <p data-en="Laqta records in the background while you play. Press <b>F8</b> and the last few minutes become a clip.">لقطة تسجّل في الخلفية وأنت تلعب. اضغط <b>F8</b> وتطلع لك آخر الدقائق مقطع جاهز.</p>
     <a class="btn" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span data-en="Download for Windows">نزّل لقطة لويندوز</span><small>82 MB</small></a>
-    <span class="free" data-en="Free, no ads">مجانية، وبدون إعلانات</span>
+    <span class="free" data-en="Free, no ads">مجانية وبدون إعلانات</span>
   </div>
   <div class="press">
     <button id="press" type="button" aria-label="جرّب حفظ آخر 5 دقائق" data-en-label="Try saving the last 5 minutes"><span data-en="Press">اضغط</span> <kbd>F8</kbd></button>
@@ -50,8 +50,8 @@
 
 <section class="dial" id="time">
   <div class="dial-h">
-    <h2 data-en="Go back as far as you like.">ارجع بالوقت.</h2>
-    <p data-en="Laqta always holds what just happened. Press after the moment, not before it, and choose how far back it reaches.">لقطة ماسكة اللي فات دايم. اضغط بعد اللحظة مو قبلها، وأنت تختار كم ترجع.</p>
+    <h2 data-en="How many minutes should it save?">كم دقيقة تبغى تحفظ؟</h2>
+    <p data-en="From 1 minute to an hour. Change it in the settings, or set a different length for each game.">من دقيقة لين ساعة. تغيّرها من الإعدادات، وتقدر تحط لكل لعبة مدة مختلفة.</p>
   </div>
   <div class="dial-n"><output id="mins" for="len">5</output><span id="unit">دقائق</span></div>
   <div class="bars" dir="ltr"><div id="bars" aria-hidden="true"></div><input id="len" type="range" min="1" max="60" value="56" aria-label="كم دقيقة ترجع" data-en-label="How many minutes back"></div>
@@ -62,23 +62,23 @@
   <div class="win" aria-hidden="true"><div class="pane"><img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="" width="1920" height="1200" class="on"><img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="" width="1920" height="1200" loading="lazy"></div></div>
   <div class="steps">
     <article class="on">
-      <h2 data-en="Close the game. There it is.">تقفل اللعبة، وتلقاها قدامك.</h2>
-      <p data-en="Your latest clip fills the window. The rest are one turn of the wheel away.">آخر لقطة تملا الشاشة، والباقي على بعد لفة عجلة.</p>
+      <h2 data-en="Home screen">الشاشة الرئيسية</h2>
+      <p data-en="Open Laqta and your latest clip is there. Scroll down once to bring up the earlier ones.">تفتح لقطة ويطلع لك آخر مقطع حفظته. لف العجلة لتحت ويظهر صف المقاطع اللي قبله.</p>
       <img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="الشاشة الرئيسية: آخر لقطة تملا النافذة" data-en-label="Home: the latest clip fills the window" width="1920" height="1200" loading="lazy">
     </article>
     <article>
-      <h2 data-en="Every game keeps its own.">كل لعبة ومقاطعها.</h2>
-      <p data-en="Sorted by session. Drop one clip on another and you have an album.">مرتبة بالجلسات. اسحب مقطع فوق مقطع ويصير عندك ألبوم.</p>
+      <h2 data-en="Library">المكتبة</h2>
+      <p data-en="Clips from the same play session are kept together, and you can filter by game. Drag one clip onto another to make an album.">مقاطع كل جلسة لعب مجموعة مع بعض، وتقدر تصفّيها حسب اللعبة. وإذا سحبت مقطع فوق مقطع ثاني يصيرون ألبوم.</p>
       <img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="كل اللقطات مرتبة حسب اللعبة" data-en-label="All clips, sorted by game" width="1920" height="1200" loading="lazy">
     </article>
     <article>
-      <h2 data-en="Cut to the good part.">قص الزايد، وخل الزين.</h2>
-      <p data-en="Split and reorder pieces, slow the moment down, zoom in, write on it. Your original stays as it was.">قطّع ورتّب، بطّئ اللحظة، كبّر عليها، واكتب فوقها. ومقطعك الأصلي يبقى مثل ما هو.</p>
+      <h2 data-en="Editor">التعديل</h2>
+      <p data-en="Trim, split and reorder, change the speed, zoom in on part of the picture and add text. The original clip isn’t deleted.">تقص المقطع وتقسمه وترتب القطع، وتغيّر السرعة، وتكبّر على جزء من الصورة، وتكتب عليها. المقطع الأصلي ما ينحذف.</p>
       <img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="التعديل: الصورة وكل صوت في مسار" data-en-label="Editing: the picture and each sound on its own lane" width="1920" height="1200" loading="lazy">
     </article>
     <article>
-      <h2 data-en="Then send it.">وأرسلها.</h2>
-      <p data-en="For Discord it shrinks the file until it fits the upload limit. For phones it cuts it tall.">لديسكورد تصغّر الملف لين يدخل تحت حد الرفع. وللجوال تقصه بالطول.</p>
+      <h2 data-en="Sharing">الإرسال</h2>
+      <p data-en="Discord won’t take large files, so Laqta shrinks the clip until it uploads. There is also a vertical version for TikTok and Shorts, or you can take the original file.">ديسكورد ما يقبل الملفات الكبيرة، فلقطة تصغّر المقطع لين ينرفع. وفيه نسخة بالطول لتيك توك وشورتس، أو خذ الملف الأصلي.</p>
       <img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="الإرسال: ديسكورد أو الجوال أو الملف الأصلي" data-en-label="Sending: Discord, a phone, or the original file" width="1920" height="1200" loading="lazy">
     </article>
   </div>
@@ -86,37 +86,51 @@
 
 <section class="sound" id="sound">
   <div class="sound-h">
-    <h2 data-en="Every voice on its own.">كل صوت لحاله.</h2>
-    <p data-en="You, your friends, and the game, each on its own track. Mute one here and see: the others don’t move.">صوتك، والشباب، واللعبة، كل واحد في مسار. اكتم واحد من هنا وشوف: الباقي ما يتأثر.</p>
+    <h2 data-en="Three audio tracks">ثلاث مسارات صوت</h2>
+    <p data-en="Your mic, voice chat and the game are recorded separately, so if voice chat drowns you out you can turn it down later. Try muting one here.">المايك وديسكورد واللعبة كل واحد في مسار، فلو كان صوت ديسكورد مغطي عليك في المقطع تقدر توطّيه بعدين. جرّب تكتم واحد من الأزرار هنا.</p>
   </div>
   <div class="lanes">
     <div class="lane" style="--c:#FFC53D"><button type="button" aria-pressed="true"><i></i><span data-en="Your mic">المايك</span></button><canvas aria-hidden="true"></canvas></div>
     <div class="lane" style="--c:#9DB4D6"><button type="button" aria-pressed="true"><i></i><span data-en="Friends">الشباب</span></button><canvas aria-hidden="true"></canvas></div>
     <div class="lane" style="--c:#A9CDBB"><button type="button" aria-pressed="true"><i></i><span data-en="The game">اللعبة</span></button><canvas aria-hidden="true"></canvas></div>
   </div>
-  <button class="clean" type="button" aria-pressed="false" id="clean"><i></i><span data-en="Clean the mic: the fan and keyboard go, your voice stays.">نقِّ المايك: يروح صوت المروحة والكيبورد، ويبقى صوتك.</span></button>
+  <button class="clean" type="button" aria-pressed="false" id="clean"><i></i><span data-en="Remove fan and keyboard noise from the mic">تنقية المايك من صوت المروحة والكيبورد</span></button>
 </section>
 
 <section class="shout" id="shout">
   <video data-src="media/ward.mp4" poster="media/ward.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div>
-    <h2 data-en="You shouted? It’s marked.">صرخت؟ انحطت علامة.</h2>
-    <p data-en="When your voice suddenly jumps, a shout or a laugh, Laqta leaves a marker on that second. Later you go straight to it.">لمن يرتفع صوتك فجأة، صرخة أو ضحكة، تنحط علامة على نفس الثانية. وبعدين تروح لها على طول.</p>
+    <h2 data-en="Automatic markers">علامات تلقائية</h2>
+    <p data-en="If you shout or laugh out loud, Laqta marks that point in the clip so you don’t have to search for it. You can also add a marker yourself with <b>F6</b>.">إذا صرخت أو ضحكت بصوت عالي، لقطة تحط علامة على ذاك الوقت في المقطع عشان ما تقعد تدوّر عليه. وتقدر تحط علامة بنفسك من <b>F6</b>.</p>
   </div>
 </section>
 
 <section class="more" id="more">
-  <p data-en="The game comes first: recording runs on your <b>graphics card</b>, and the last minutes live <b>on disk</b>, not in memory. It works with <b>NVIDIA, AMD and Intel</b>. A <b>Steam achievement</b> saves itself. And updates arrive by themselves.">اللعبة أول: التسجيل على <b>كرت الشاشة</b>، وآخر الدقائق <b>على الهارديسك</b> مو في الذاكرة. تشتغل مع <b>إنفيديا وإي إم دي وإنتل</b>. تفتح <b>إنجاز في ستيم</b> وينحفظ لحاله. والتحديثات توصلك وأنت مرتاح.</p>
-  <dl>
-    <div><dt><kbd>F8</kbd></dt><dd data-en="Save the last minutes">احفظ آخر الدقائق</dd></div>
-    <div><dt><kbd>F7</kbd></dt><dd data-en="Take a picture">صورة للشاشة</dd></div>
-    <div><dt><kbd>F6</kbd></dt><dd data-en="Leave a marker">علامة وأنت تلعب</dd></div>
-    <div><dt><kbd>F9</kbd></dt><dd data-en="Record from start to end">تسجيل من البداية للنهاية</dd></div>
+  <div>
+    <h2 data-en="Requirements and details">المتطلبات والتفاصيل</h2>
+    <dl class="spec">
+      <div><dt data-en="System">النظام</dt><dd data-en="Windows 10 or 11, 64-bit">ويندوز 10 أو 11، نسخة 64 بت</dd></div>
+      <div><dt data-en="Graphics card">كرت الشاشة</dt><dd data-en="NVIDIA, AMD or Intel, from roughly the last ten years">إنفيديا أو إي إم دي أو إنتل، من آخر عشر سنين تقريبًا</dd></div>
+      <div><dt data-en="Recording">التسجيل</dt><dd data-en="Runs on the graphics card. The last minutes are kept on disk, not in RAM">على كرت الشاشة، وآخر الدقائق تتخزن على الهارديسك مو في الرام</dd></div>
+      <div><dt data-en="Steam achievements">إنجازات ستيم</dt><dd data-en="Takes a screenshot when you unlock one. You can have it save a clip instead">تنحفظ صورة لمن ينفتح لك إنجاز، وتقدر تخليها مقطع</dd></div>
+      <div><dt data-en="Account">الحساب</dt><dd data-en="Google, Discord or a username">جوجل أو ديسكورد أو اسم مستخدم</dd></div>
+      <div><dt data-en="Updates">التحديثات</dt><dd data-en="Installed automatically">تنزل من نفسها</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2 data-en="Keys">الأزرار</h2>
+  <dl class="keys">
+    <div><dt><kbd>F8</kbd></dt><dd data-en="Save the last minutes">حفظ آخر الدقائق</dd></div>
+    <div><dt><kbd>F7</kbd></dt><dd data-en="Screenshot">صورة للشاشة</dd></div>
+    <div><dt><kbd>F6</kbd></dt><dd data-en="Marker">علامة</dd></div>
+    <div><dt><kbd>F9</kbd></dt><dd data-en="Start or stop recording">بدء التسجيل وإيقافه</dd></div>
   </dl>
+    <p class="fine" data-en="You can change them in the settings.">تقدر تغيّرها من الإعدادات.</p>
+  </div>
 </section>
 
 <section class="vs" id="compare">
-  <h2 data-en="Next to Medal and NVIDIA.">جنب ميدال وإنفيديا.</h2>
+  <h2 data-en="Compared with Medal and NVIDIA">مقارنة مع ميدال وإنفيديا</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="جدول المقارنة" data-en-label="Comparison table">
   <table>
     <thead><tr><td></td><th scope="col" class="us" data-en="Laqta">لقطة</th><th scope="col" lang="en">Medal</th><th scope="col" lang="en">NVIDIA App</th></tr></thead>
@@ -125,26 +139,25 @@
       <tr><th scope="row" data-en="Graphics cards">كروت الشاشة</th><td class="us" data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA only">إنفيديا بس</td></tr>
       <tr><th scope="row" data-en="Voice chat on its own track">صوت الشباب لحاله</th><td class="us" data-en="Yes">نعم</td><td data-en="Yes">نعم</td><td data-en="No: game and mic only">لا، اللعبة والمايك بس</td></tr>
       <tr><th scope="row" data-en="Editing">التعديل</th><td class="us" data-en="Timeline">تايم لاين كامل</td><td data-en="Timeline">تايم لاين</td><td data-en="A basic trim">قص بسيط</td></tr>
-      <tr><th scope="row" data-en="Sending to Discord">الإرسال لديسكورد</th><td class="us" data-en="A file that fits">ملف يدخل تحت الحد</td><td data-en="A link to its site">رابط لموقعهم</td><td data-en="The full file">الملف كامل</td></tr>
+      <tr><th scope="row" data-en="Sending to Discord">الإرسال لديسكورد</th><td class="us" data-en="Shrinks the file to fit">يصغّر الملف لين ينقبل</td><td data-en="A link to its site">رابط لموقعهم</td><td data-en="The full file">الملف كامل</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fine" data-en="From what each company published up to November 2026. Medal and NVIDIA are trademarks of their owners, as are the game names on this page. Laqta is not affiliated with any of them.">حسب اللي أعلنته الشركات لين نوفمبر 2026. ميدال وإنفيديا وأسماء الألعاب في الصفحة علامات لأصحابها، ولقطة ما لها علاقة فيهم.</p>
+  <p class="fine" data-en="Based on each company’s website up to November 2026. Medal, NVIDIA and the game names are trademarks of their owners. Laqta is not affiliated with them.">المعلومات من مواقع الشركات لين نوفمبر 2026. ميدال وإنفيديا وأسماء الألعاب علامات تجارية لأصحابها، ولقطة ما تتبع لأي أحد منهم.</p>
 </section>
 
 <section class="setup" id="install">
-  <h2 data-en="Windows may stop you once.">ويندوز ممكن يوقفك مرة.</h2>
+  <h2 data-en="If Windows shows a warning during setup">إذا طلع لك تحذير من ويندوز وقت التثبيت</h2>
   <div>
-    <p data-en="Laqta is new and doesn’t carry a paid signature yet, so a blue screen may appear the first time. Press <b>More info</b>, then <b>Run anyway</b>.">لقطة جديدة وما عليها توقيع مدفوع للحين، فممكن تطلع شاشة زرقاء أول مرة. اضغط <b>«معلومات إضافية»</b>، وبعدها <b>«تشغيل على أي حال»</b>.</p>
-    <p data-en="You need Windows 10 or 11 (64-bit), a graphics card from the last ten years or so, and an account: Google, Discord or a username.">تحتاج ويندوز 10 أو 11 (64 بت)، وكرت شاشة من آخر عشر سنين تقريبًا، وحساب: جوجل أو ديسكورد أو اسم مستخدم.</p>
+    <p data-en="It appears because Laqta isn’t code-signed yet. Press <b>More info</b>, then <b>Run anyway</b>.">يطلع لأن لقطة ما عليها توقيع مدفوع للحين. اضغط <b>«معلومات إضافية»</b> وبعدها <b>«تشغيل على أي حال»</b>.</p>
   </div>
 </section>
 
 <section class="end" id="get">
   <div class="end-m" data-mark></div>
   <div class="end-in">
-    <h2 data-en="The next one’s yours.">الجاية لقطتك.</h2>
-    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span data-en="Download Laqta">نزّل لقطة</span><small>0.33.0 · 82 MB</small></a>
+    <h2 data-en="Download Laqta">تنزيل لقطة</h2>
+    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span data-en="Get version 0.33.0">نزّل النسخة 0.33.0</span><small>82 MB</small></a>
   </div>
 </section>
 </main>

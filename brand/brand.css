@@ -106,7 +106,8 @@ h2{font-size:clamp(38px,5vw,92px)}
 .words dl{margin-top:clamp(40px,5vw,80px)}
 .words dl div{display:grid;grid-template-columns:1.2fr 1fr;gap:6px 50px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
 .words dt{font-size:clamp(28px,3.3vw,60px);font-weight:300;color:var(--paper);line-height:1.25}
-.words dd{margin:0;color:var(--ash);text-decoration:line-through;text-decoration-color:rgba(232,104,95,.85);text-decoration-thickness:1px}
+.words dd{margin:0;color:var(--ash)}
+.words dl .h{border:0;padding-bottom:6px}.words .h dt{font-size:inherit;font-weight:400;color:var(--ash)}
 
 .files{background:var(--gold);color:var(--ink);display:grid;grid-template-columns:1fr 1.1fr;gap:60px clamp(50px,7vw,130px);padding:clamp(90px,10vw,170px) var(--pad)}
 .files h2{color:inherit}

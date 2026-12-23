@@ -5,9 +5,9 @@
 /* the game keeps its counters on the left, so English stands on the right as well */
 @media (min-width:901px){[dir=ltr] .hero-in{left:auto;right:var(--pad)}}
 .hero-in{position:absolute;z-index:2;inset-inline-start:var(--pad);top:clamp(96px,15svh,170px);max-width:min(92vw,760px)}
-.hero h1{font-size:clamp(66px,min(10.4vw,19svh),190px);line-height:1.02;letter-spacing:-.01em;font-weight:300}
-.hero h1 span{display:block}
-.kept{color:rgba(243,245,246,.36);transition:color .7s .1s}
+.hero h1{font-size:clamp(50px,min(6.6vw,13svh),124px);line-height:1.14;max-width:7.2em}
+[dir=ltr] .hero h1{max-width:9em}
+.kept{white-space:nowrap;transition:color .7s .1s}
 .hero.saved .kept{color:var(--gold);transition:color .16s}
 .hero p{max-width:21em;margin:1.1em 0 1.5em;color:var(--paper);font-size:1.12em}
 .free{margin-inline-start:20px;color:var(--silver)}
@@ -80,17 +80,17 @@ h2{font-size:clamp(42px,5.6vw,104px)}
 .shout video{width:100%;aspect-ratio:16/9;object-fit:cover}
 .shout::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05090D,transparent 14%),linear-gradient(0deg,#05090D 24%,transparent 46%)}
 .shout div{position:relative;z-index:2;margin-top:clamp(-120px,-7vw,-20px);padding:0 var(--pad)}
-.shout h2{font-size:clamp(46px,9.6vw,184px);line-height:1;font-weight:300}
+.shout h2{font-size:clamp(42px,5.6vw,104px);line-height:1.1;font-weight:300}
 .shout p{margin-top:.9em;max-width:32em;font-size:1.1em}
 
-/* ---- the rest, in one breath ---- */
-.more{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:60px clamp(50px,8vw,150px);align-items:start;padding:clamp(110px,14vw,210px) var(--pad)}
-.more>p{font-size:clamp(25px,2.65vw,48px);line-height:1.62;font-weight:300;color:var(--ash)}
-.more>p b{font-weight:400;color:var(--paper)}
-.more dl{display:grid;gap:22px;padding-top:.8em}
-.more dl div{display:flex;align-items:center;gap:18px}
+/* ---- what it needs, and its keys ---- */
+.more{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:70px clamp(50px,8vw,150px);align-items:start;padding:clamp(100px,11vw,180px) var(--pad)}
+.more h2{font-size:clamp(30px,2.8vw,50px);margin-bottom:.8em}
+.more dl{margin:0}.more dd{margin:0}
+.spec div{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:4px 30px;padding:17px 0;border-top:1px solid var(--line)}
+.spec dt{color:var(--ash)}.spec dd{color:var(--paper)}
+.keys{display:grid;gap:18px}.keys div{display:flex;align-items:center;gap:18px}
 .more kbd{font-size:18px;min-width:52px;height:38px;border-radius:10px}
-.more dd{margin:0;color:var(--silver);font-size:1.06em}
 
 .vs{padding:0 var(--pad) clamp(100px,12vw,180px)}
 .vs h2,.setup h2{font-size:clamp(36px,4.2vw,76px)}
@@ -110,7 +110,7 @@ tbody td{color:var(--ash)}
 
 /* ---- gold ---- */
 .end{position:relative;overflow:hidden;background:var(--gold);color:var(--ink);min-height:min(92svh,900px);display:grid;align-items:end;padding:var(--pad)}
-.end h2{color:var(--ink);font-size:clamp(64px,11vw,210px);line-height:1.02;margin-bottom:.3em}
+.end h2{color:var(--ink);font-size:clamp(56px,8vw,150px);line-height:1.02;margin-bottom:.3em}
 .end-in{position:relative}
 .end-m{position:absolute;inset-inline-end:-9vmax;top:50%;width:min(74vmax,150vh);transform:translateY(-54%);color:#F2B527}
 .end-m .q{transition:transform 1s cubic-bezier(.3,1.3,.4,1)}
@@ -120,7 +120,7 @@ tbody td{color:var(--ash)}
 .foot{background:var(--void)}
 
 @media (max-width:900px){
-  .hero-in{top:92px}.hero h1{font-size:clamp(62px,20vw,130px)}
+  .hero-in{top:92px}.hero h1{font-size:clamp(46px,13.4vw,92px)}
   .hero video{object-position:46% 100%}
   .hero::after{background:linear-gradient(180deg,rgba(5,9,13,.8),rgba(5,9,13,.45) 52%,transparent 66%),linear-gradient(0deg,#05090D,rgba(5,9,13,.6) 14%,transparent 30%)}
   .free{display:block;margin:14px 0 0}
