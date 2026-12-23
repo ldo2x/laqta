@@ -1,21 +1,23 @@
 <div dir="rtl">
 
+<img src="brand/kit/laqta-icon.svg" width="96" alt="">
+
 # لقطة
 
 **مسجّل لقطات الألعاب لويندوز.** يسجّل لعبك بهدوء في الخلفية، وإذا صار شي يستاهل تضغط زر واحد ويحفظ آخر الدقائق، بصوتك وصوت أصحابك وصوت اللعبة كل واحد في مسار لحاله.
 
 مجاني وبدون إعلانات.
 
-### [⬇️ نزّل آخر إصدار](https://github.com/ldo2x/laqta/releases/latest) · [صفحة لقطة](https://ldo2x.github.io/laqta/)
+### [نزّل آخر إصدار](https://github.com/ldo2x/laqta/releases/latest) · [صفحة لقطة](https://ldo2x.github.io/laqta/) · [الهوية البصرية](https://ldo2x.github.io/laqta/brand/)
 
-![الشاشة الرئيسية في لقطة](shots/home.jpg)
+![الشاشة الرئيسية في لقطة](shots/ar-home.webp)
 
 ## وش يسوي
 
 - **آخر الدقائق بزر:** تختار المدة من دقيقة لين ساعة، وتضغط <kbd>F8</kbd>.
 - **بصوتك:** قل «Laqta, clip that» وتنحفظ اللقطة، أو «Laqta, shoot that» وتنحفظ صورة. الاستماع على جهازك بس، وتقدر تطفيه.
-- **تنبيه هادي فوق اللعبة:** يقول «انحفظت آخر 5 دقائق»، والصورة تطلع فيه، ولكل شي صوت خاص.
-- **ثلاث مسارات صوت:** المايك، وبرامج التواصل مثل ديسكورد، وصوت اللعبة. كل واحد تتحكم فيه من ٠٪ لين ٣٠٠٪.
+- **تنبيه هادي فوق اللعبة:** يقول «انحفظت آخر 5 دقائق» ويختفي، ولكل شي صوت خاص.
+- **ثلاث مسارات صوت:** المايك، وبرامج التواصل مثل ديسكورد، وصوت اللعبة. كل واحد تتحكم فيه من 0% لين 300%.
 - **تنقية المايك:** يشيل صوت المروحة والكيبورد ويخلي صوتك.
 - **قطّع ورتّب:** قطّع المقطع بالمقص، احذف اللي ما تبيه والفراغ يتسكّر، ورتّب القطع بالسحب. وحط علامة وقت اللعب وارجع لها.
 - **ألبومات:** اسحب مقطع فوق مقطع ثاني ويصيرون في ألبوم واحد.
@@ -30,13 +32,11 @@
 - **خفيف:** يسجّل بكرت الشاشة (إنفيديا، إي إم دي، إنتل)، وآخر الدقائق تنحفظ على الهارديسك مو في الذاكرة.
 - **التحديثات توصلك لحالها**، وما تقطع عليك تسجيل.
 
-![كل اللقطات مرتبة حسب الجلسة](shots/clips.jpg)
+![كل اللقطات مرتبة حسب اللعبة](shots/ar-all.webp)
 
-![القص: الصورة وكل صوت في مسار](shots/editor.jpg)
+![القص: الصورة وكل صوت في مسار](shots/ar-edit.webp)
 
-![الإرسال: ديسكورد أو الجوال أو الملف الأصلي](shots/share.jpg)
-
-![الإعدادات](shots/settings.jpg)
+![الإرسال: ديسكورد أو الجوال أو الملف الأصلي](shots/ar-share.webp)
 
 ## التثبيت
 
@@ -44,7 +44,7 @@
 2. شغّله. لو طلعت لك شاشة ويندوز الزرقاء (SmartScreen)، اضغط «معلومات إضافية» وبعدها «تشغيل على أي حال». تطلع لأن البرنامج جديد وما عليه توقيع مدفوع للحين.
 3. سجّل دخول بجوجل أو ديسكورد أو باسم مستخدم. التسجيل نفسه يشتغل حتى لو انقطع النت.
 
-**تحتاج:** ويندوز ١٠ أو ١١ (٦٤ بت)، وكرت شاشة فيه مسجّل فيديو. أغلب الكروت من آخر عشر سنين فيها.
+**تحتاج:** ويندوز 10 أو 11 (64 بت)، وكرت شاشة فيه مسجّل فيديو. أغلب الكروت من آخر عشر سنين فيها.
 
 ## الأزرار
 
@@ -75,10 +75,10 @@
 
 A game clip recorder for Windows. It records quietly in the background; press one key and it saves the last minutes, with your mic, voice chat and game sound on separate tracks. Free, no ads.
 
-- [Download the latest release](https://github.com/ldo2x/laqta/releases/latest) · [Website](https://ldo2x.github.io/laqta/)
+- [Download the latest release](https://github.com/ldo2x/laqta/releases/latest) · [Website](https://ldo2x.github.io/laqta/) · [Brand](https://ldo2x.github.io/laqta/brand/)
 - Windows 10 or 11 (64-bit) and a graphics card with a video encoder (NVIDIA, AMD or Intel).
 - SmartScreen may warn on first run because the app isn't code-signed yet: choose **More info → Run anyway**.
 - Features: say “Laqta, clip that” or “Laqta, shoot that” (offline), a replay buffer from 1 minute to 1 hour, three audio tracks at 0–300% each, a mic noise filter, markers (and automatic ones when your voice jumps), albums by drag and drop, a lane timeline editor (a cutter to split, delete and reorder pieces, speed, vertical crop, text, merge, sound only), Discord-sized export, per-game settings, and automatic updates.
 - Problems or ideas: [open an issue](https://github.com/ldo2x/laqta/issues/new/choose).
 
-Built with [FFmpeg](https://ffmpeg.org) (LGPL), [RNNoise](https://github.com/xiph/rnnoise) via nnnoiseless, and [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) with its GigaSpeech keyword model (Apache-2.0) and ONNX Runtime (MIT) for the voice commands.
+Built with [FFmpeg](https://ffmpeg.org) (LGPL), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (MIT/Apache-2.0) and [RNNoise](https://github.com/xiph/rnnoise) for the mic cleaning, and [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) with its GigaSpeech keyword model (Apache-2.0) and ONNX Runtime (MIT) for the voice commands.

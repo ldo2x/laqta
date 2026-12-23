@@ -3,220 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لقطة</title>
-<meta name="description" content="لقطة: مسجّل لقطات الألعاب لويندوز. زر واحد يحفظ آخر دقائق لعبك، كل صوت في مسار، مجاني وبدون إعلانات.">
-<meta name="theme-color" content="#070708">
+<title>لقطة: احفظ آخر دقائق لعبك بزر</title>
+<meta name="description" content="مسجّل لقطات الألعاب لويندوز. زر واحد يحفظ آخر دقائق لعبك، وكل صوت لحاله. مجاني، عربي، وبدون إعلانات.">
+<meta name="theme-color" content="#05090D">
+<link rel="canonical" href="https://ldo2x.github.io/laqta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لقطة: صارت؟ انحفظت.">
+<meta property="og:description" content="زر واحد يحفظ آخر دقائق لعبك. مجاني، عربي، وبدون إعلانات.">
+<meta property="og:url" content="https://ldo2x.github.io/laqta/">
+<meta property="og:image" content="https://ldo2x.github.io/laqta/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="media/lis-close.jpg">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="lens.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/beiruti.woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"لقطة","alternateName":"Laqta","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["ar","en"],"softwareVersion":"0.33.0","downloadUrl":"https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe","url":"https://ldo2x.github.io/laqta/","image":"https://ldo2x.github.io/laqta/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
-<body>
-
-<!-- The viewfinder sits over the whole page: corners, REC, the buffer filling, the shot counter. -->
-<div class="vf" aria-hidden="true">
-  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-  <div class="rec hud"><i></i><span>REC</span><span id="clock">00:00:00</span></div>
-  <div class="mem hud"><span data-ar="آخر الدقائق" data-en="last minutes">آخر الدقائق</span><span class="m"><b id="memb"></b></span><span id="memt">0:00</span></div>
-  <div class="bot hud"><span data-ar="كرت الشاشة · ٣ مسارات صوت" data-en="GPU encoder · 3 audio tracks">كرت الشاشة · ٣ مسارات صوت</span><span class="shot" id="shotn"></span></div>
-</div>
+<body data-en-title="Laqta: one key saves your last minutes of play">
 
 <header class="top">
-  <a class="brand" href="./"><svg viewBox="-106 -106 212 212" aria-hidden="true"><path fill="currentColor" d="M13 -66V-106H52C81.8 -106 106 -81.8 106 -52V-13H66V-46C66 -57 57 -66 46 -66H13ZM-66 13V46C-66 57 -57 66 -46 66H-13V106H-52C-81.8 106 -106 81.8 -106 52V13ZM13 66H46C57 66 66 57 66 46V13H106V52C106 81.8 81.8 106 52 106H13ZM-52 -106H-13V-66H-46C-57 -66 -66 -57 -66 -46V-13H-106V-52C-106 -81.8 -81.8 -106 -52 -106Z M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z"/></svg><span data-ar="لقطة" data-en="Laqta">لقطة</span></a>
-  <nav class="nav">
-    <a href="#save" data-ar="احفظ" data-en="Save">احفظ</a>
-    <a href="#edit" data-ar="عدّل" data-en="Edit">عدّل</a>
-    <a href="#app" data-ar="البرنامج" data-en="The app">البرنامج</a>
-    <a href="#vs" data-ar="المقارنة" data-en="Compare">المقارنة</a>
-  </nav>
-  <div class="top-end">
-    <button class="lang" id="lang" type="button">English</button>
-    <a class="btn" href="#get"><i></i><span data-ar="نزّل مجاناً" data-en="Free download">نزّل مجاناً</span></a>
-  </div>
+  <a class="brand" href="./" aria-label="لقطة" data-en-label="Laqta"><span data-mark></span><span data-word></span></a>
+  <a class="far" href="#app" data-en="The app">البرنامج</a>
+  <a class="far" href="#compare" data-en="Compare">المقارنة</a>
+  <a class="far" href="brand/" data-en="Brand">الهوية</a>
+  <button class="lang" type="button" lang="en">English</button>
+  <a class="btn sm" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe" data-en="Download">نزّلها</a>
 </header>
 
 <main>
-<section class="hero" data-shot>
-  <video src="media/loop-lis.mp4" poster="media/lis-close.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="af" aria-hidden="true"></div>
-  <div class="in">
-    <h1 class="disp" data-ar="العب،|والعدسة مفتوحة." data-en="Play on.|The lens is open.">العب،<br>والعدسة مفتوحة.</h1>
-    <p data-ar="لقطة تسجّل لعبك بهدوء في الخلفية. صار شي يستاهل؟ زر واحد ويحفظ آخر الدقائق، بصوتك وصوت أصحابك وصوت اللعبة كل واحد لحاله."
-       data-en="Laqta records your game quietly in the background. Something worth keeping? One key saves the last minutes, with your voice, your friends' and the game each on its own track.">لقطة تسجّل لعبك بهدوء في الخلفية. صار شي يستاهل؟ زر واحد ويحفظ آخر الدقائق، بصوتك وصوت أصحابك وصوت اللعبة كل واحد لحاله.</p>
-    <div class="row">
-      <a class="shutter-btn" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span class="o"></span><span><b data-ar="نزّل لقطة لويندوز" data-en="Download for Windows">نزّل لقطة لويندوز</b><small dir="ltr">0.33.0 · 82 MB</small></span></a>
-      <small class="free" data-ar="مجاني · بدون إعلانات · عربي" data-en="Free · no ads · Arabic first">مجاني · بدون إعلانات · عربي</small>
-    </div>
+<section class="hero" id="hero">
+  <video id="film" poster="media/hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="hero-in">
+    <h1><span data-en="It happened?">صارت؟</span> <span class="kept" data-en="It’s saved.">انحفظت.</span></h1>
+    <p data-en="Laqta records your game quietly. When something’s worth keeping, one key saves the last minutes.">لقطة تسجّل لعبك بهدوء. وإذا صار شي يستاهل، زر واحد يحفظ آخر الدقائق.</p>
+    <a class="btn" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span data-en="Download for Windows">نزّل لقطة لويندوز</span><small>82 MB</small></a>
+    <span class="free" data-en="Free, no ads">مجانية، وبدون إعلانات</span>
+  </div>
+  <div class="press">
+    <button id="press" type="button" aria-label="جرّب حفظ آخر 5 دقائق" data-en-label="Try saving the last 5 minutes"><span data-en="Press">اضغط</span> <kbd>F8</kbd></button>
+    <div id="note" aria-live="polite"></div>
+  </div>
+  <div class="ago" dir="ltr" aria-hidden="true"><span id="agot">-5:00</span><div class="rail"><i></i></div><span data-en="now">الحين</span></div>
+</section>
+
+<section class="dial" id="time">
+  <div class="dial-h">
+    <h2 data-en="Go back as far as you like.">ارجع بالوقت.</h2>
+    <p data-en="Laqta always holds what just happened. Press after the moment, not before it, and choose how far back it reaches.">لقطة ماسكة اللي فات دايم. اضغط بعد اللحظة مو قبلها، وأنت تختار كم ترجع.</p>
+  </div>
+  <div class="dial-n"><output id="mins" for="len">5</output><span id="unit">دقائق</span></div>
+  <div class="bars" dir="ltr"><div id="bars" aria-hidden="true"></div><input id="len" type="range" min="1" max="60" value="56" aria-label="كم دقيقة ترجع" data-en-label="How many minutes back"></div>
+  <div class="ends" dir="ltr" aria-hidden="true"><span data-en="an hour ago">قبل ساعة</span><span data-en="now">الحين</span></div>
+</section>
+
+<section class="app" id="app">
+  <div class="win" aria-hidden="true"><div class="pane"><img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="" width="1920" height="1200" class="on"><img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="" width="1920" height="1200" loading="lazy"></div></div>
+  <div class="steps">
+    <article class="on">
+      <h2 data-en="Close the game. There it is.">تقفل اللعبة، وتلقاها قدامك.</h2>
+      <p data-en="Your latest clip fills the window. The rest are one turn of the wheel away.">آخر لقطة تملا الشاشة، والباقي على بعد لفة عجلة.</p>
+      <img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="الشاشة الرئيسية: آخر لقطة تملا النافذة" data-en-label="Home: the latest clip fills the window" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Every game keeps its own.">كل لعبة ومقاطعها.</h2>
+      <p data-en="Sorted by session. Drop one clip on another and you have an album.">مرتبة بالجلسات. اسحب مقطع فوق مقطع ويصير عندك ألبوم.</p>
+      <img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="كل اللقطات مرتبة حسب اللعبة" data-en-label="All clips, sorted by game" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Cut to the good part.">قص الزايد، وخل الزين.</h2>
+      <p data-en="Split and reorder pieces, slow the moment down, zoom in, write on it. Your original stays as it was.">قطّع ورتّب، بطّئ اللحظة، كبّر عليها، واكتب فوقها. ومقطعك الأصلي يبقى مثل ما هو.</p>
+      <img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="التعديل: الصورة وكل صوت في مسار" data-en-label="Editing: the picture and each sound on its own lane" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Then send it.">وأرسلها.</h2>
+      <p data-en="For Discord it shrinks the file until it fits the upload limit. For phones it cuts it tall.">لديسكورد تصغّر الملف لين يدخل تحت حد الرفع. وللجوال تقصه بالطول.</p>
+      <img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="الإرسال: ديسكورد أو الجوال أو الملف الأصلي" data-en-label="Sending: Discord, a phone, or the original file" width="1920" height="1200" loading="lazy">
+    </article>
   </div>
 </section>
 
-<section class="shot-s" id="save" data-shot>
-  <div class="pic"><video data-src="media/loop-elden.mp4" poster="media/elden-fight.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>Elden Ring Nightreign</b><span data-ar="آخر ٥ دقائق" data-en="last 5 min">آخر ٥ دقائق</span><span>F8</span></div>
-    <h2 class="disp" data-ar="اضغط بعدها، مو قبلها." data-en="Press after, not before.">اضغط بعدها، مو قبلها.</h2>
-    <p data-ar="لقطة ماسكة آخر الدقائق دايم. صارت اللحظة؟ اضغط [F8] وانحفظت، ويطلع لك تنبيه صغير فوق اللعبة. المدة تختارها من دقيقة لين ساعة."
-       data-en="Laqta always holds the last minutes. Did it just happen? Press [F8] and it's saved, with a small notice over the game. Pick the length from a minute to an hour.">لقطة ماسكة آخر الدقائق دايم. صارت اللحظة؟ اضغط <span class="key">F8</span> وانحفظت، ويطلع لك تنبيه صغير فوق اللعبة. المدة تختارها من دقيقة لين ساعة.</p>
-    <div class="tags"><span data-ar="[F7] صورة" data-en="[F7] picture"><span class="key">F7</span> صورة</span><span data-ar="[F9] تسجيل كامل" data-en="[F9] full recording"><span class="key">F9</span> تسجيل كامل</span></div>
+<section class="sound" id="sound">
+  <div class="sound-h">
+    <h2 data-en="Every voice on its own.">كل صوت لحاله.</h2>
+    <p data-en="You, your friends, and the game, each on its own track. Mute one here and see: the others don’t move.">صوتك، والشباب، واللعبة، كل واحد في مسار. اكتم واحد من هنا وشوف: الباقي ما يتأثر.</p>
   </div>
+  <div class="lanes">
+    <div class="lane" style="--c:#FFC53D"><button type="button" aria-pressed="true"><i></i><span data-en="Your mic">المايك</span></button><canvas aria-hidden="true"></canvas></div>
+    <div class="lane" style="--c:#9DB4D6"><button type="button" aria-pressed="true"><i></i><span data-en="Friends">الشباب</span></button><canvas aria-hidden="true"></canvas></div>
+    <div class="lane" style="--c:#A9CDBB"><button type="button" aria-pressed="true"><i></i><span data-en="The game">اللعبة</span></button><canvas aria-hidden="true"></canvas></div>
+  </div>
+  <button class="clean" type="button" aria-pressed="false" id="clean"><i></i><span data-en="Clean the mic: the fan and keyboard go, your voice stays.">نقِّ المايك: يروح صوت المروحة والكيبورد، ويبقى صوتك.</span></button>
 </section>
 
-<section class="shot-s" id="mark" data-shot>
-  <div class="pic"><img src="media/rivals.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>Marvel Rivals</b><span data-ar="علامة" data-en="marker">علامة</span><span>F6</span></div>
-    <h2 class="disp" data-ar="علّم اللحظة وكمّل." data-en="Mark it, keep playing.">علّم اللحظة وكمّل.</h2>
-    <p data-ar="زر [F6] يحط علامة في التسجيل وأنت تلعب. بعد الجيم تفتحه وتنط لها على طول، بدل ما تدوّر في ساعة تسجيل."
-       data-en="[F6] drops a marker while you play. After the match, open the clip and jump straight to it, instead of hunting through an hour of footage.">زر <span class="key">F6</span> يحط علامة في التسجيل وأنت تلعب. بعد الجيم تفتحه وتنط لها على طول، بدل ما تدوّر في ساعة تسجيل.</p>
-  </div>
-</section>
-
-<section class="shot-s" id="edit" data-shot>
-  <div class="pic"><video data-src="media/loop-dl.mp4" poster="media/dl-action.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>Deadlock</b><span data-ar="٣ مسارات" data-en="3 tracks">٣ مسارات</span></div>
-    <h2 class="disp" data-ar="كل صوت في مساره." data-en="Every sound on its own track.">كل صوت في مساره.</h2>
-    <p data-ar="صوتك، والشباب في ديسكورد، وصوت اللعبة. كل واحد من ٠٪ لين ٣٠٠٪، وتنقية للمايك من الإزعاج. قطّع بالمقص، احذف الزوايد، ورتّب القطع."
-       data-en="Your mic, your friends on Discord, and the game. Each from 0% to 300%, with a mic noise filter. Cut with the cutter, drop the extra, reorder the pieces.">صوتك، والشباب في ديسكورد، وصوت اللعبة. كل واحد من ٠٪ لين ٣٠٠٪، وتنقية للمايك من الإزعاج. قطّع بالمقص، احذف الزوايد، ورتّب القطع.</p>
-    <div class="tags" aria-hidden="true"><span><b data-ar="اللعبة" data-en="Game">اللعبة</b> 100%</span><span><b data-ar="المايك" data-en="Mic">المايك</b> 250%</span><span><b data-ar="ديسكورد" data-en="Discord">ديسكورد</b> 0%</span></div>
-  </div>
-</section>
-
-<section class="shot-s" id="share" data-shot>
-  <div class="pic"><video data-src="media/loop-fish.mp4" poster="media/fish-sea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>How to Fish</b><span data-ar="تصدير لديسكورد" data-en="Discord export">تصدير لديسكورد</span></div>
-    <h2 class="disp" data-ar="جاهزة تنرسل." data-en="Ready to send.">جاهزة تنرسل.</h2>
-    <p data-ar="سرّع وبطّئ، قص طولي للجوال، كتابة، ودمج. ولما تصدّر لديسكورد يصغّر الملف لين يدخل تحت حد الرفع، فينرسل من أول مرة."
-       data-en="Speed it up or slow it down, a vertical cut for phones, text, merging. Export for Discord and the file shrinks until it fits the upload limit, so it sends the first time.">سرّع وبطّئ، قص طولي للجوال، كتابة، ودمج. ولما تصدّر لديسكورد يصغّر الملف لين يدخل تحت حد الرفع، فينرسل من أول مرة.</p>
-  </div>
-</section>
-
-<section class="shot-s" id="voice" data-shot>
-  <div class="pic"><img src="media/lis-chloe.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>Life is Strange</b><span data-ar="بالصوت" data-en="by voice">بالصوت</span></div>
-    <h2 class="disp" data-ar="قلها بصوتك." data-en="Just say it.">قلها بصوتك.</h2>
-    <p data-ar="يدينك مشغولة؟ قل «Laqta, clip that» وتنحفظ اللقطة، أو «Laqta, shoot that» وتنحفظ صورة. يسمعك على جهازك بس، وما يطلع صوتك لأي مكان."
-       data-en="Hands busy? Say “Laqta, clip that” to save, or “Laqta, shoot that” for a picture. It listens on your PC only; your voice goes nowhere.">يدينك مشغولة؟ قل «Laqta, clip that» وتنحفظ اللقطة، أو «Laqta, shoot that» وتنحفظ صورة. يسمعك على جهازك بس، وما يطلع صوتك لأي مكان.</p>
-  </div>
-</section>
-
-<section class="shot-s" id="light" data-shot>
-  <div class="pic"><img src="media/arena-forest.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="blades"></div><div class="flash"></div>
-  <div class="in">
-    <div class="meta hud"><i class="dot"></i><b>Arena Breakout</b><span data-ar="على الهارديسك" data-en="on disk">على الهارديسك</span></div>
-    <h2 class="disp" data-ar="خفيف على جهازك." data-en="Light on your PC.">خفيف على جهازك.</h2>
-    <p data-ar="يسجّل بكرت الشاشة، وآخر الدقائق محفوظة على الهارديسك مو في الذاكرة. اللعبة تاخذ جهازك كله، ويشتغل مع إنفيديا وإي إم دي وإنتل."
-       data-en="It records with your graphics card, and the last minutes live on disk, not in memory. The game keeps your whole PC, on NVIDIA, AMD or Intel.">يسجّل بكرت الشاشة، وآخر الدقائق محفوظة على الهارديسك مو في الذاكرة. اللعبة تاخذ جهازك كله، ويشتغل مع إنفيديا وإي إم دي وإنتل.</p>
-  </div>
-</section>
-
-<!-- The app, shown like a playback monitor: pick a screen on the side. -->
-<section class="mon" id="app" data-shot>
-  <div class="mon-head">
-    <div class="hud kick" data-ar="شاشة العرض" data-en="playback">شاشة العرض</div>
-    <h2 class="disp" data-ar="من داخل البرنامج." data-en="Inside the app.">من داخل البرنامج.</h2>
-    <p data-ar="تقفل اللعبة، وتفتح لك لقطة على لقطات جلستك على طول. كل لعبة ومقاطعها، وألبومات بالسحب."
-       data-en="Close the game and Laqta opens on the clips from that session. Every game and its clips, and albums by dragging.">تقفل اللعبة، وتفتح لك لقطة على لقطات جلستك على طول. كل لعبة ومقاطعها، وألبومات بالسحب.</p>
-  </div>
-  <div class="mon-body">
-    <div class="screen">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <img id="monImg" src="shots/home.jpg" width="1600" height="1000" alt="الشاشة الرئيسية: آخر لقطة تملا الشاشة" loading="lazy" decoding="async">
-    </div>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-img="shots/home.jpg" data-alt-ar="الشاشة الرئيسية: آخر لقطة تملا الشاشة" data-alt-en="The home screen: the latest clip fills it"><span class="hud">01</span><b data-ar="العرض" data-en="Show">العرض</b><small data-ar="آخر لقطة قدامك على طول" data-en="the latest clip, right there">آخر لقطة قدامك على طول</small></button>
-      <button type="button" role="tab" aria-selected="false" data-img="shots/clips.jpg" data-alt-ar="كل اللقطات مرتبة حسب الجلسة" data-alt-en="Every clip, grouped by session"><span class="hud">02</span><b data-ar="كل اللقطات" data-en="All clips">كل اللقطات</b><small data-ar="انزل بالعجلة، مرتبة بالجلسات" data-en="one scroll down, by session">انزل بالعجلة، مرتبة بالجلسات</small></button>
-      <button type="button" role="tab" aria-selected="false" data-img="shots/editor.jpg" data-alt-ar="القص: الصورة وكل صوت في مسار" data-alt-en="The cut: the picture and each sound on its own lane"><span class="hud">03</span><b data-ar="القص" data-en="Cut">القص</b><small data-ar="كل صوت في مسار" data-en="every sound on its lane">كل صوت في مسار</small></button>
-      <button type="button" role="tab" aria-selected="false" data-img="shots/share.jpg" data-alt-ar="الإرسال: ديسكورد أو الجوال أو الملف الأصلي" data-alt-en="Sending: Discord, a phone, or the original file"><span class="hud">04</span><b data-ar="الإرسال" data-en="Send">الإرسال</b><small data-ar="ديسكورد، الجوال، أو الملف" data-en="Discord, a phone, or the file">ديسكورد، الجوال، أو الملف</small></button>
-      <button type="button" role="tab" aria-selected="false" data-img="shots/settings.jpg" data-alt-ar="الإعدادات" data-alt-en="Settings"><span class="hud">05</span><b data-ar="الإعدادات" data-en="Settings">الإعدادات</b><small data-ar="واضحة، وبالعربي" data-en="clear, in Arabic or English">واضحة، وبالعربي</small></button>
-    </div>
-  </div>
-</section>
-
-<!-- The camera roll: the page scrolls down, the roll slides across. -->
-<section class="roll" id="roll" data-shot>
-  <div class="stick">
-    <div class="head"><div class="hud kick" data-ar="ألبوم الكاميرا" data-en="camera roll">ألبوم الكاميرا</div><h2 class="disp" data-ar="صُوّرت بلقطة." data-en="Caught with Laqta.">صُوّرت بلقطة.</h2></div>
-    <div class="perf"></div>
-    <div class="strip" id="strip">
-      <figure><img src="media/elden-stairs.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>Elden Ring Nightreign</b><span class="hud">001</span></figcaption></figure>
-      <figure><img src="media/solar-sky.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>Solarpunk</b><span class="hud">002</span></figcaption></figure>
-      <figure><img src="media/persona.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>Persona 3 Reload</b><span class="hud">003</span></figcaption></figure>
-      <figure><img src="media/fish-boat.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>How to Fish</b><span class="hud">004</span></figcaption></figure>
-      <figure><img src="media/lis-shed.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>Life is Strange</b><span class="hud">005</span></figcaption></figure>
-      <figure><img src="media/dl-purple.jpg" alt="" loading="lazy" decoding="async"><figcaption><b>Deadlock</b><span class="hud">006</span></figcaption></figure>
-    </div>
-    <div class="perf"></div>
-    <p class="fine" data-ar="فريمات من مقاطع حقيقية حفظتها لقطة وقت اللعب." data-en="Frames from real clips Laqta saved mid-game.">فريمات من مقاطع حقيقية حفظتها لقطة وقت اللعب.</p>
-  </div>
-</section>
-
-<section class="plain" id="vs" data-shot>
-  <div class="hud kick" data-ar="المقارنة" data-en="compared">المقارنة</div>
-  <h2 class="disp" data-ar="لقطة، ميدال، وإنفيديا." data-en="Laqta, Medal and NVIDIA.">لقطة، ميدال، وإنفيديا.</h2>
-  <div class="vs" role="table" aria-label="مقارنة لقطة وميدال وإنفيديا" data-aria-ar="مقارنة لقطة وميدال وإنفيديا" data-aria-en="Laqta, Medal and NVIDIA compared">
-    <div class="vs-row vs-head" role="row"><span role="columnheader"></span><span class="us" role="columnheader" data-ar="لقطة" data-en="Laqta">لقطة</span><span role="columnheader">Medal</span><span role="columnheader">NVIDIA App</span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="مجاني بالكامل، بدون إعلانات" data-en="Completely free, no ads">مجاني بالكامل، بدون إعلانات</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell" data-ar="المجاني فيه إعلانات" data-en="ads on the free plan">المجاني فيه إعلانات</span><span role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="يشتغل مع إنفيديا وإي إم دي وإنتل" data-en="Works with NVIDIA, AMD and Intel">يشتغل مع إنفيديا وإي إم دي وإنتل</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell" data-ar="كروت إنفيديا بس" data-en="NVIDIA cards only">كروت إنفيديا بس</span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="صوت الشباب في مسار لحاله" data-en="Voice chat on its own track">صوت الشباب في مسار لحاله</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell" data-ar="مسارين: اللعبة والمايك" data-en="two tracks: game and mic">مسارين: اللعبة والمايك</span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="تعديل بتايم لاين" data-en="Editing on a timeline">تعديل بتايم لاين</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell" data-ar="قص بسيط" data-en="a basic trim">قص بسيط</span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="ملف يدخل تحت حد ديسكورد" data-en="A file that fits Discord's limit">ملف يدخل تحت حد ديسكورد</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell" data-ar="يشارك رابط من موقعهم" data-en="shares a link to its site">يشارك رابط من موقعهم</span><span class="no" role="cell"><i class="nope" role="img" aria-label="لا" data-aria-ar="لا" data-aria-en="No"></i></span></div>
-    <div class="vs-row" role="row"><span role="rowheader" data-ar="واجهة عربية من أول يوم، بلهجتنا" data-en="Arabic from day one, in our dialect">واجهة عربية من أول يوم، بلهجتنا</span><span class="us" role="cell"><i class="ok" role="img" aria-label="نعم" data-aria-ar="نعم" data-aria-en="Yes"></i></span><span class="no" role="cell">—</span><span class="no" role="cell">—</span></div>
-  </div>
-  <p class="fine" data-ar="حسب اللي تعلنه الشركات في نوفمبر ٢٠٢٦. ميدال وإنفيديا علامات تجارية لأصحابها، ولقطة ما لها علاقة فيهم. أسماء الألعاب في الصفحة لأصحابها."
-     data-en="Based on what each company publishes, November 2026. Medal and NVIDIA are trademarks of their owners; Laqta is not affiliated with them. Game names on this page belong to their owners.">حسب اللي تعلنه الشركات في نوفمبر ٢٠٢٦. ميدال وإنفيديا علامات تجارية لأصحابها، ولقطة ما لها علاقة فيهم. أسماء الألعاب في الصفحة لأصحابها.</p>
-</section>
-
-<section class="plain install" id="install" data-shot>
-  <div class="install-grid">
-    <div>
-      <div class="hud kick" data-ar="قبل التثبيت" data-en="before you install">قبل التثبيت</div>
-      <h2 class="disp" data-ar="ويندوز حذّرك؟" data-en="Windows warned you?">ويندوز حذّرك؟</h2>
-      <ol class="steps">
-        <li data-ar="لقطة جديدة وما عليها توقيع مدفوع للحين، فويندوز يطلع شاشة زرقاء أول مرة." data-en="Laqta is new and has no paid signature yet, so Windows shows a blue screen the first time.">لقطة جديدة وما عليها توقيع مدفوع للحين، فويندوز يطلع شاشة زرقاء أول مرة.</li>
-        <li data-ar="اضغط «معلومات إضافية» (More info)." data-en="Press “More info”.">اضغط «معلومات إضافية» (More info).</li>
-        <li data-ar="بعدها «تشغيل على أي حال» (Run anyway)، ويكمل التثبيت عادي." data-en="Then “Run anyway”, and the install carries on.">بعدها «تشغيل على أي حال» (Run anyway)، ويكمل التثبيت عادي.</li>
-      </ol>
-      <h3 class="hud need" data-ar="تحتاج" data-en="you need">تحتاج</h3>
-      <ul class="req">
-        <li data-ar="ويندوز ١٠ أو ١١، ٦٤ بت" data-en="Windows 10 or 11, 64-bit">ويندوز ١٠ أو ١١، ٦٤ بت</li>
-        <li data-ar="كرت شاشة فيه مسجّل فيديو (أغلب كروت إنفيديا وإي إم دي وإنتل)" data-en="A graphics card with a video encoder (most NVIDIA, AMD and Intel)">كرت شاشة فيه مسجّل فيديو (أغلب كروت إنفيديا وإي إم دي وإنتل)</li>
-        <li data-ar="حساب في لقطة، أو دخول بجوجل" data-en="A Laqta account, or sign in with Google">حساب في لقطة، أو دخول بجوجل</li>
-      </ul>
-    </div>
-    <div class="ss" aria-hidden="true" dir="ltr">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <h4>Windows protected your PC</h4>
-      <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
-      <span class="more">More info</span>
-      <div class="btns"><span class="run">Run anyway</span><span>Don't run</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="end" id="get" data-shot>
+<section class="voice" id="voice">
+  <video data-src="media/ward.mp4" poster="media/ward.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div>
-    <h2 class="disp" data-ar="الجاية لقطتك." data-en="The next one's yours.">الجاية لقطتك.</h2>
-    <p data-ar="ويندوز ١٠ و١١ · مجاني · التحديثات توصلك لحالها" data-en="Windows 10 and 11 · free · updates arrive by themselves">ويندوز ١٠ و١١ · مجاني · التحديثات توصلك لحالها</p>
-    <a class="shutter-btn big" id="snapDl" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span class="o"></span><span><b data-ar="نزّل لقطة" data-en="Download Laqta">نزّل لقطة</b><small dir="ltr">0.33.0 · 82 MB</small></span></a>
+    <h2 dir="ltr" lang="en">“Laqta, clip that”</h2>
+    <p data-en="Hands busy? Say it and it’s saved. It listens on your PC only, and your voice goes nowhere.">يدينك مشغولة؟ قلها وتنحفظ. تسمعك على جهازك بس، وصوتك ما يطلع لأي مكان.</p>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <p data-en="The game comes first: recording runs on your <b>graphics card</b>, and the last minutes live <b>on disk</b>, not in memory. It works with <b>NVIDIA, AMD and Intel</b>. A <b>Steam achievement</b> saves itself. A sudden shout or laugh leaves a <b>marker</b> you can jump back to. And updates arrive by themselves.">اللعبة أول: التسجيل على <b>كرت الشاشة</b>، وآخر الدقائق <b>على الهارديسك</b> مو في الذاكرة. تشتغل مع <b>إنفيديا وإي إم دي وإنتل</b>. تفتح <b>إنجاز في ستيم</b> وينحفظ لحاله. تصرخ أو تضحك فجأة، وتنحط <b>علامة</b> ترجع لها. والتحديثات توصلك وأنت مرتاح.</p>
+  <dl>
+    <div><dt><kbd>F8</kbd></dt><dd data-en="Save the last minutes">احفظ آخر الدقائق</dd></div>
+    <div><dt><kbd>F7</kbd></dt><dd data-en="Take a picture">صورة للشاشة</dd></div>
+    <div><dt><kbd>F6</kbd></dt><dd data-en="Leave a marker">علامة وأنت تلعب</dd></div>
+    <div><dt><kbd>F9</kbd></dt><dd data-en="Record from start to end">تسجيل من البداية للنهاية</dd></div>
+  </dl>
+</section>
+
+<section class="vs" id="compare">
+  <h2 data-en="Next to Medal and NVIDIA.">جنب ميدال وإنفيديا.</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="جدول المقارنة" data-en-label="Comparison table">
+  <table>
+    <thead><tr><td></td><th scope="col" class="us" data-en="Laqta">لقطة</th><th scope="col" lang="en">Medal</th><th scope="col" lang="en">NVIDIA App</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-en="Free, no ads">مجاني وبدون إعلانات</th><td class="us" data-en="Yes">نعم</td><td data-en="Ads on the free plan">المجاني فيه إعلانات</td><td data-en="Yes">نعم</td></tr>
+      <tr><th scope="row" data-en="Graphics cards">كروت الشاشة</th><td class="us" data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA only">إنفيديا بس</td></tr>
+      <tr><th scope="row" data-en="Voice chat on its own track">صوت الشباب لحاله</th><td class="us" data-en="Yes">نعم</td><td data-en="Yes">نعم</td><td data-en="No: game and mic only">لا، اللعبة والمايك بس</td></tr>
+      <tr><th scope="row" data-en="Editing">التعديل</th><td class="us" data-en="Timeline">تايم لاين كامل</td><td data-en="Timeline">تايم لاين</td><td data-en="A basic trim">قص بسيط</td></tr>
+      <tr><th scope="row" data-en="Sending to Discord">الإرسال لديسكورد</th><td class="us" data-en="A file that fits">ملف يدخل تحت الحد</td><td data-en="A link to its site">رابط لموقعهم</td><td data-en="The full file">الملف كامل</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine" data-en="From what each company published up to November 2026. Medal and NVIDIA are trademarks of their owners, as are the game names on this page. Laqta is not affiliated with any of them.">حسب اللي أعلنته الشركات لين نوفمبر 2026. ميدال وإنفيديا وأسماء الألعاب في الصفحة علامات لأصحابها، ولقطة ما لها علاقة فيهم.</p>
+</section>
+
+<section class="setup" id="install">
+  <h2 data-en="Windows may stop you once.">ويندوز ممكن يوقفك مرة.</h2>
+  <div>
+    <p data-en="Laqta is new and doesn’t carry a paid signature yet, so a blue screen may appear the first time. Press <b>More info</b>, then <b>Run anyway</b>.">لقطة جديدة وما عليها توقيع مدفوع للحين، فممكن تطلع شاشة زرقاء أول مرة. اضغط <b>«معلومات إضافية»</b>، وبعدها <b>«تشغيل على أي حال»</b>.</p>
+    <p data-en="You need Windows 10 or 11 (64-bit), a graphics card from the last ten years or so, and an account: Google, Discord or a username.">تحتاج ويندوز 10 أو 11 (64 بت)، وكرت شاشة من آخر عشر سنين تقريبًا، وحساب: جوجل أو ديسكورد أو اسم مستخدم.</p>
+  </div>
+</section>
+
+<section class="end" id="get">
+  <div class="end-m" data-mark></div>
+  <div class="end-in">
+    <h2 data-en="The next one’s yours.">الجاية لقطتك.</h2>
+    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.33.0/Laqta_0.33.0_x64-setup.exe"><span data-en="Download Laqta">نزّل لقطة</span><small>0.33.0 · 82 MB</small></a>
   </div>
 </section>
 </main>
 
-<footer>
-  <span><a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a> · <a href="https://github.com/ldo2x/laqta/issues" data-ar="بلّغ عن مشكلة" data-en="Report a problem">بلّغ عن مشكلة</a> · <a href="https://github.com/ldo2x/laqta" data-ar="الصفحة في قيتهب" data-en="On GitHub">الصفحة في قيتهب</a></span>
-  <span class="hud">ldo2x</span>
+<footer class="foot">
+  <a href="brand/" data-en="Brand">الهوية البصرية</a>
+  <a href="privacy.html" data-en="Privacy">الخصوصية</a>
+  <a href="https://github.com/ldo2x/laqta/releases" data-en="What’s new">الجديد</a>
+  <a href="https://github.com/ldo2x/laqta/issues" data-en="Report a problem">بلّغ عن مشكلة</a>
+  <a href="https://github.com/ldo2x/laqta" data-en="GitHub">قيتهب</a>
+  <span dir="ltr">ldo2x</span>
 </footer>
-<div class="white" id="white"></div>
-<script src="lens.js"></script>
+<script src="mark.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

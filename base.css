@@ -1,0 +1,58 @@
+/* What every Laqta page shares: the app's night steel, its one gold, Beiruti. */
+@font-face{font-family:Beiruti;font-weight:200 900;font-display:swap;src:url(fonts/beiruti.woff2) format('woff2')}
+:root{--void:#05090D;--steel:#111820;--slate:#3E4E5B;--ash:#8F9EA8;--silver:#D6DADD;--paper:#F3F5F6;--gold:#FFC53D;--gold-hi:#FFD877;--ink:#101214;--rec:#E8685F;
+  --line:rgba(214,218,221,.13);--out:cubic-bezier(.2,.9,.25,1);--pad:clamp(20px,4.4vw,84px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--void);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:62px}
+body{color:var(--silver);font:400 clamp(17px,1.25vw,21px)/1.65 Beiruti,'Segoe UI',Tahoma,sans-serif;word-spacing:.14em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:300;color:var(--paper);line-height:1.12;text-wrap:balance}
+p{text-wrap:pretty}
+b,strong{font-weight:600}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+img,video,svg,canvas{display:block}
+button,input{font:inherit;color:inherit;word-spacing:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+::selection{background:var(--gold);color:var(--ink)}
+kbd{font:600 .82em/1 Beiruti,sans-serif;display:inline-grid;place-items:center;min-width:2.3em;height:1.85em;padding:0 .55em;border-radius:.5em;background:rgba(214,224,232,.14);color:var(--paper);vertical-align:.06em;direction:ltr}
+.mk{fill:currentColor;overflow:visible}
+.wd{fill:currentColor;height:1em;width:auto;overflow:visible}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(16px,2vw,34px);height:76px;padding-inline:var(--pad);color:var(--paper);transition:background .3s,height .3s}
+.top.on{background:rgba(5,9,13,.94);height:62px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-inline-end:auto}
+.brand .mk{width:28px;height:28px;color:var(--gold)}
+.brand .wd{font-size:27px}
+[lang=en] .brand .wd{font-size:26px;transform:translateY(3px)}
+.top a:not(.brand,.btn),.top .lang{font-size:17px;text-decoration:none;color:var(--silver);padding:8px 0;transition:color .2s}
+.top a:not(.brand,.btn):hover,.top .lang:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.7em;min-height:54px;padding:6px 28px;border-radius:15px;background:var(--gold);color:var(--ink);font-weight:600;font-size:1.02em;text-decoration:none;transition:background .2s,transform .3s var(--out)}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:scale(.975)}
+.btn small{font-weight:500;font-size:.82em;opacity:.72;direction:ltr}
+.btn.sm{min-height:42px;padding:4px 20px;border-radius:12px;font-size:17px}
+.btn.ink{background:var(--ink);color:var(--gold)}.btn.ink:hover{background:#000}
+
+/* the notice */
+.nt{position:relative;height:calc(66px*var(--k,1));pointer-events:none;opacity:0}
+.nt>*{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.nt-plate{background:#121416;border-radius:calc(17px*var(--k,1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.4)}
+.nt-c{fill:var(--gold)}
+.nt-dot{border-radius:50%;background:var(--gold)}
+.nt[data-tone=rec] .nt-dot{background:#FF4D4D}
+.nt[data-tone=bad] .nt-dot{background:#FF7A74}.nt[data-tone=bad] .nt-c{fill:#FF7A74}
+.nt-w{white-space:nowrap;font-size:calc(19px*var(--k,1));line-height:1.5;color:#B9C0C5}
+.nt-w b{color:#fff}
+
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(18px,2.4vw,40px);padding:34px var(--pad);font-size:17px;color:var(--ash)}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot span:last-child{margin-inline-start:auto}
+
+/* plain reading pages */
+.doc{max-width:820px;margin:0 auto;padding:150px var(--pad) 90px}
+.doc h1{font-size:clamp(48px,7vw,92px);margin-bottom:.25em}
+.doc h2{font-size:clamp(25px,2.4vw,34px);font-weight:500;margin:2em 0 .5em}
+.doc ul{padding-inline-start:1.2em}.doc li{margin:.5em 0}.doc li::marker{color:var(--gold)}
+.doc .en{margin-top:110px;padding-top:70px;border-top:1px solid var(--line)}
+@media (max-width:760px){.top{height:64px;gap:16px}.top .far{display:none}.brand .wd{font-size:24px}.brand .mk{width:25px;height:25px}.foot span:last-child{margin:0;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition-duration:.01s!important;animation-duration:.01s!important}}

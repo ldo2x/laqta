@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خصوصية لقطة</title>
+<meta name="theme-color" content="#05090D">
+<link rel="canonical" href="https://ldo2x.github.io/laqta/privacy.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="logo" href="./">لقطة</a></header>
-  <main class="doc">
+<header class="top on"><a class="brand" href="./" aria-label="لقطة"><span data-mark></span><span data-word></span></a><a href="#en" lang="en">English</a></header>
+<main class="doc">
     <h1>الخصوصية</h1>
-    <p>آخر تحديث: ٢١ ديسمبر ٢٠٢٦</p>
+    <p>آخر تحديث: 21 ديسمبر 2026</p>
 
     <h2>مقاطعك ما تطلع من جهازك</h2>
     <p>كل اللي تسجّله لقطة (المقاطع، والصور، وصوتك، وصوت أصحابك، وصوت اللعبة) ينحفظ على جهازك بس، في المجلد اللي تختاره. ما نرفع منه شي، ولا نشوفه.</p>
@@ -40,7 +40,7 @@
     <h2>احذف حسابك</h2>
     <p>اطلب حذف حسابك في <a href="https://github.com/ldo2x/laqta/issues">صفحة البلاغات</a> واكتب اسم المستخدم، ونحذف حسابك وصورتك نهائيًا. مقاطعك على جهازك ما تنلمس.</p>
 
-    <section class="en">
+    <section id="en" class="en">
       <h1>Privacy</h1>
       <p>Last updated: 21 December 2026</p>
       <h2>Your clips never leave your PC</h2>
@@ -64,7 +64,8 @@
       <p>Ask for deletion on the <a href="https://github.com/ldo2x/laqta/issues">issues page</a> with your username, and we remove your account and picture for good. Your clips on your PC are not touched.</p>
     </section>
   </main>
-  <footer><a href="./">لقطة</a><span>Laqta</span></footer>
-</div>
+<footer class="foot"><a href="./">موقع لقطة</a><a href="brand/">الهوية البصرية</a><a href="https://github.com/ldo2x/laqta">قيتهب</a><span dir="ltr">ldo2x</span></footer>
+<script src="mark.js"></script>
+<script>document.querySelectorAll('[data-word]').forEach((e) => { e.innerHTML = Laqta.word('ar'); });</script>
 </body>
 </html>
