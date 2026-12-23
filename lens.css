@@ -1,6 +1,6 @@
 /* «العدسة»: the page is a camera viewfinder. Every section is a shot the
    shutter takes; the HUD (REC, the buffer filling, the shot counter) stays on. */
-:root{--ink:#070708;--ink2:#101012;--paper:#f2efe8;--muted:#a19c93;--dim:#68645d;--rec:#ff4b4f;--gold:#f2c14e;--line:rgba(255,255,255,.14);--edge:70px}
+:root{--ink:#070708;--ink2:#101012;--paper:#f2efe8;--muted:#a19c93;--dim:#68645d;--rec:#ff4b4f;--gold:#ffc53d;--line:rgba(255,255,255,.14);--edge:70px}
 *{box-sizing:border-box}
 html{background:var(--ink);scroll-behavior:smooth}
 body{margin:0;color:var(--paper);font-family:'Readex Pro','Tajawal',sans-serif;font-weight:300;font-size:18px;line-height:1.75;overflow-x:hidden}
@@ -34,9 +34,9 @@ button{font:inherit;color:inherit}
 body::before{content:"";position:fixed;z-index:44;inset:0 0 auto;height:130px;background:linear-gradient(180deg,rgba(7,7,8,.88),rgba(7,7,8,.55) 55%,transparent);pointer-events:none}
 .top{position:fixed;z-index:45;top:54px;inset-inline:var(--edge);display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none}
 .top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;font:400 26px/1 'Marhey',sans-serif;color:var(--gold)}
-html[lang=en] .brand{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:22px}
-.brand svg{width:22px;height:22px}
+.brand{display:flex;align-items:center;gap:10px;font:600 27px/1 'Beiruti',sans-serif;color:var(--gold)}
+html[lang=en] .brand{font-size:24px}
+.brand svg{width:24px;height:24px}
 .nav{display:flex;gap:26px;font-size:15px;color:var(--muted);padding:8px 18px;border-radius:999px;background:rgba(7,7,8,.35);backdrop-filter:blur(10px)}
 .nav a:hover{color:var(--paper)}
 .top-end{display:flex;align-items:center;gap:12px}
