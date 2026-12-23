@@ -75,14 +75,13 @@ h2{font-size:clamp(42px,5.6vw,104px)}
 .clean[aria-pressed=true] i::after{inset-inline-start:23px;background:var(--ink)}
 .clean:hover{color:#fff}
 
-/* ---- hands free ---- */
-.voice{position:relative;background:#000}
-.voice video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.voice::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05090D,transparent 14%),linear-gradient(0deg,#05090D 24%,transparent 46%)}
-.voice div{position:relative;z-index:2;margin-top:clamp(-120px,-7vw,-20px);padding:0 var(--pad)}
-.voice h2{font-size:clamp(46px,9.6vw,184px);line-height:1;font-weight:300}
-[dir=rtl] .voice h2{text-align:right}
-.voice p{margin-top:.9em;max-width:32em;font-size:1.1em}
+/* ---- it marks the shout by itself ---- */
+.shout{position:relative;background:#000}
+.shout video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shout::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05090D,transparent 14%),linear-gradient(0deg,#05090D 24%,transparent 46%)}
+.shout div{position:relative;z-index:2;margin-top:clamp(-120px,-7vw,-20px);padding:0 var(--pad)}
+.shout h2{font-size:clamp(46px,9.6vw,184px);line-height:1;font-weight:300}
+.shout p{margin-top:.9em;max-width:32em;font-size:1.1em}
 
 /* ---- the rest, in one breath ---- */
 .more{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:60px clamp(50px,8vw,150px);align-items:start;padding:clamp(110px,14vw,210px) var(--pad)}
