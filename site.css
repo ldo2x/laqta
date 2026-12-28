@@ -75,13 +75,13 @@ h2{font-size:clamp(42px,5.6vw,104px)}
 .clean[aria-pressed=true] i::after{inset-inline-start:23px;background:var(--ink)}
 .clean:hover{color:#fff}
 
-/* ---- it marks the shout by itself ---- */
+/* ---- what it saves with no key pressed ---- */
 .shout{position:relative;background:#000}
-.shout video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.shout::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05090D,transparent 14%),linear-gradient(0deg,#05090D 24%,transparent 46%)}
-.shout div{position:relative;z-index:2;margin-top:clamp(-120px,-7vw,-20px);padding:0 var(--pad)}
-.shout h2{font-size:clamp(42px,5.6vw,104px);line-height:1.1;font-weight:300}
-.shout p{margin-top:.9em;max-width:32em;font-size:1.1em}
+.shout video{width:100%;aspect-ratio:16/9;max-height:88svh;object-fit:cover}
+.shout::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05090D,transparent 14%),linear-gradient(0deg,#05090D 40%,transparent 62%)}
+.shout .auto{position:relative;z-index:2;margin-top:clamp(-150px,-9vw,-20px);padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px clamp(40px,6vw,120px);align-items:start}
+.shout h2{font-size:clamp(40px,4.6vw,86px)}
+.shout dl,.shout dd{margin:0}
 
 /* ---- what it needs, and its keys ---- */
 .more{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:70px clamp(50px,8vw,150px);align-items:start;padding:clamp(100px,11vw,180px) var(--pad)}
@@ -89,11 +89,26 @@ h2{font-size:clamp(42px,5.6vw,104px)}
 .more dl{margin:0}.more dd{margin:0}
 .spec div{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:4px 30px;padding:17px 0;border-top:1px solid var(--line)}
 .spec dt{color:var(--ash)}.spec dd{color:var(--paper)}
+.auto .spec dt{color:var(--paper)}.auto .spec dd{color:var(--silver)}
+.spec a{text-underline-offset:.25em}
+.spec code{display:block;margin-top:.4em;font-size:15px;line-height:1.7;overflow-wrap:anywhere;color:var(--silver);user-select:all}
+
+/* ---- the server, with its own channels ---- */
+.server{--early:#E0915A;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:50px clamp(50px,8vw,150px);align-items:center;padding:clamp(70px,8vw,140px) var(--pad) clamp(110px,12vw,190px)}
+.server h2{font-size:clamp(40px,4.8vw,88px)}
+.server p{margin-top:1.1em;max-width:31em}
+.server .early{color:var(--early)}
+.server .btn{margin-top:1.8em}
+.server ul{list-style:none;padding:0;border-top:1px solid var(--line)}
+.server li{display:grid;grid-template-columns:minmax(118px,.5fr) 1fr;gap:4px 24px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ash)}
+.server li b{color:var(--paper);font-weight:500}.server li b::before{content:"#";margin-inline-end:.45em;color:var(--slate);font-weight:400}
+.server li.early b{color:var(--early)}
 .keys{display:grid;gap:18px}.keys div{display:flex;align-items:center;gap:18px}
 .more kbd{font-size:18px;min-width:52px;height:38px;border-radius:10px}
 
 .vs{padding:0 var(--pad) clamp(100px,12vw,180px)}
-.vs h2,.setup h2{font-size:clamp(36px,4.2vw,76px)}
+.vs h2{font-size:clamp(36px,4.2vw,76px)}
+.vs-h{display:grid;grid-template-columns:1fr minmax(0,30em);gap:20px 60px;align-items:end}
 .scroll{overflow-x:auto;margin-top:clamp(30px,4vw,60px)}
 table{width:100%;min-width:760px;border-collapse:collapse;text-align:start}
 th,table td{padding:20px 0 20px 28px;text-align:start;font-weight:400;border-bottom:1px solid var(--line)}
@@ -104,16 +119,11 @@ tbody td{color:var(--ash)}
 .us{color:var(--gold)!important;font-weight:500}
 .fine{margin-top:26px;max-width:46em;color:var(--ash);font-size:16px}
 
-.setup{display:grid;grid-template-columns:1fr minmax(0,34em);gap:24px 60px;padding:0 var(--pad) clamp(110px,13vw,200px)}
-.setup p+p{margin-top:1.1em;color:var(--ash)}
-.setup b{color:var(--paper)}
-.safe a{color:var(--paper);text-underline-offset:.25em}
-.safe code{display:block;margin-top:.7em;font-size:15px;line-height:1.7;overflow-wrap:anywhere;color:var(--paper);user-select:all}
-
 /* ---- gold ---- */
 .end{position:relative;overflow:hidden;background:var(--gold);color:var(--ink);min-height:min(92svh,900px);display:grid;align-items:end;padding:var(--pad)}
 .end h2{color:var(--ink);font-size:clamp(56px,8vw,150px);line-height:1.02;margin-bottom:.3em}
 .end-in{position:relative}
+.too{display:inline-block;margin-inline-start:24px;font-weight:500;color:var(--ink);padding:10px 0}
 .end-m{position:absolute;inset-inline-end:-9vmax;top:50%;width:min(74vmax,150vh);transform:translateY(-54%);color:#F2B527}
 .end-m .q{transition:transform 1s cubic-bezier(.3,1.3,.4,1)}
 .end-m .dot{transition:transform .9s .12s cubic-bezier(.3,1.5,.4,1)}
@@ -126,12 +136,13 @@ tbody td{color:var(--ash)}
   .hero video{object-position:46% 100%}
   .hero::after{background:linear-gradient(180deg,rgba(5,9,13,.8),rgba(5,9,13,.45) 52%,transparent 66%),linear-gradient(0deg,#05090D,rgba(5,9,13,.6) 14%,transparent 30%)}
   .free{display:block;margin:14px 0 0}
-  .dial-h,.sound-h,.more,.setup{grid-template-columns:minmax(0,1fr)}
+  .dial-h,.sound-h,.more,.vs-h,.server,.shout .auto{grid-template-columns:minmax(0,1fr)}
   #bars i{max-width:3px}
   .app{display:block;padding-inline:var(--pad)}.win{display:none}
   .steps article{min-height:0;opacity:1;margin-bottom:84px}
   .steps img{display:block;order:-1;width:100%;height:auto;border-radius:12px;margin-bottom:28px;box-shadow:0 0 0 1px var(--line)}
   .lane{height:104px}.lane button{top:0;transform:none;height:34px;min-width:0;font-size:16px;padding:0 14px;border-radius:10px;gap:9px}.lane canvas{top:26px;height:78px}.lane+.lane{margin-top:22px}
+  .shout .auto{margin-top:8px}.too{display:block;width:max-content;margin:12px 0 0}
   .end{min-height:78svh}.end-m{top:26%;inset-inline-end:-24vw;width:118vw}
 }
 @media (max-height:760px) and (min-width:901px){.hero p{margin:.7em 0 1em}.press{bottom:78px}}

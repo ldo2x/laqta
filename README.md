@@ -4,68 +4,59 @@
 
 # لقطة
 
-**مسجّل لقطات الألعاب لويندوز.** يسجّل لعبك بهدوء في الخلفية، وإذا صار شي يستاهل تضغط زر واحد ويحفظ آخر الدقائق، بصوتك وصوت أصحابك وصوت اللعبة كل واحد في مسار لحاله.
+برنامج مجاني لويندوز يسجّل لعبك وأنت تلعب. لمن يصير شي تبغاه تضغط <kbd>F8</kbd> وتلقى آخر الدقائق محفوظة في جهازك.
 
-مجاني وبدون إعلانات.
+لسه بيتا، وما فيه إعلانات.
 
-### [نزّل آخر إصدار](https://github.com/ldo2x/laqta/releases/latest) · [صفحة لقطة](https://ldo2x.github.io/laqta/) · [الهوية البصرية](https://ldo2x.github.io/laqta/brand/)
+### [نزّل لقطة](https://github.com/ldo2x/laqta/releases/latest) · [الموقع](https://ldo2x.github.io/laqta/) · [سيرفر ديسكورد](https://discord.gg/dQ4j5TeGTr)
 
-![الشاشة الرئيسية في لقطة](shots/ar-home.webp)
+![آخر مقطع في الشاشة الرئيسية](shots/ar-home.webp)
 
-## وش يسوي
+## الحفظ
 
-- **آخر الدقائق بزر:** تختار المدة من دقيقة لين ساعة، وتضغط <kbd>F8</kbd>.
-- **بصوتك:** قل «Laqta, clip that» وتنحفظ اللقطة، أو «Laqta, shoot that» وتنحفظ صورة. الاستماع على جهازك بس، وتقدر تطفيه.
-- **تنبيه هادي فوق اللعبة:** يقول «انحفظت آخر 5 دقائق» ويختفي، ولكل شي صوت خاص.
-- **ثلاث مسارات صوت:** المايك، وبرامج التواصل مثل ديسكورد، وصوت اللعبة. كل واحد تتحكم فيه من 0% لين 300%.
-- **تنقية المايك:** يشيل صوت المروحة والكيبورد ويخلي صوتك.
-- **قطّع ورتّب:** قطّع المقطع بالمقص، احذف اللي ما تبيه والفراغ يتسكّر، ورتّب القطع بالسحب. وحط علامة وقت اللعب وارجع لها.
-- **ألبومات:** اسحب مقطع فوق مقطع ثاني ويصيرون في ألبوم واحد.
-- **إنجازات ستيم:** لما تفتح إنجاز، تنحفظ صورة أو آخر لقطة أو الاثنين، وتختار الندرة: كل الإنجازات أو النادرة بس.
-- **اختبر صوتك:** تشوف مستوى المايك، والأمر الصوتي يتلوّن بالأخضر لما يفهمه البرنامج، وتعايره على نطقك.
-- **يعرف اللعبة** حتى لو تسجّل الشاشة كاملة، وألعاب ستيم بأسمائها الرسمية.
-- **الأخبار والتنبيهات:** الجديد في كل تحديث، وردود المطوّر على رسايلك من «تواصل معنا».
-- **علامات تلقائية:** إذا ارتفع صوتك فجأة، صرخة أو ضحكة، تنحط علامة في مكانها عشان تلقى اللحظة بسهولة.
-- **تعديل:** تسريع وتبطيء، قص طولي للجوال، كتابة على الفيديو، دمج مقاطع، أو احفظ الصوت بس.
-- **مشاركة:** تصدير لديسكورد تحت حد الرفع، أو نسخ الملف ولصقه في أي محادثة، أو إرسال لقناة ديسكورد.
-- **إعدادات لكل لعبة:** طول اللقطة والجودة.
-- **خفيف:** يسجّل بكرت الشاشة (إنفيديا، إي إم دي، إنتل)، وآخر الدقائق تنحفظ على الهارديسك مو في الذاكرة.
-- **التحديثات توصلك لحالها**، وما تقطع عليك تسجيل.
+- المدة من دقيقة لين ساعة، وتقدر تحط لكل لعبة مدة لحالها.
+- قتلتين ورا بعض في ديدلوك وليق أوف ليجندز ومارفل رايفلز وأوفرواتش ينحفظون لحالهم. أهداف روكيت ليق بعد، بس شغّلها من الإعدادات أول.
+- قل «Laqta, clip that» وينحفظ المقطع، أو «Laqta, shoot that» وتنحفظ صورة. الاستماع في جهازك بس، وتقدر تطفيه.
+- إذا صرخت أو ضحكت تنحط علامة على مكانها في المقطع.
+- إنجازات ستيم تنحفظ لها صورة أو مقطع، وتقدر تخليها للنادرة بس.
 
-![كل اللقطات مرتبة حسب اللعبة](shots/ar-all.webp)
+## الصوت
 
-![القص: الصورة وكل صوت في مسار](shots/ar-edit.webp)
+المايك وديسكورد واللعبة كل واحد في مسار، وتغيّر مستواهم بعد ما ينحفظ المقطع. وفيه تنقية تشيل المروحة والكيبورد من المايك.
 
-![الإرسال: ديسكورد أو الجوال أو الملف الأصلي](shots/ar-share.webp)
+## التعديل والإرسال
+
+- قص وترتيب وسرعة وتكبير، وكتابة وصور على الفيديو.
+- لقطة تكتب الكلام اللي في المقطع عليه. راجعه لأنها تغلط أحيانًا.
+- محرر للصور: قص ورسم وأسهم وتغبيش.
+- لديسكورد يصغر المقطع لين يدخل في 20 ميجا، ولتيك توك وشورتس مقاس بالطول، أو الملف الأصلي.
+
+![القص والتعديل](shots/ar-edit.webp)
 
 ## التثبيت
 
-1. نزّل `Laqta_..._x64-setup.exe` من [آخر إصدار](https://github.com/ldo2x/laqta/releases/latest).
-2. شغّله. لو طلعت لك شاشة ويندوز الزرقاء (SmartScreen)، اضغط «معلومات إضافية» وبعدها «تشغيل على أي حال». تطلع لأن البرنامج جديد وما عليه توقيع مدفوع للحين.
-3. سجّل دخول بجوجل أو ديسكورد أو باسم مستخدم. التسجيل نفسه يشتغل حتى لو انقطع النت.
+1. نزّل `Laqta_..._x64-setup.exe` من [آخر إصدار](https://github.com/ldo2x/laqta/releases/latest) وشغّله.
+2. إذا طلع تحذير أزرق من ويندوز، اضغط «معلومات إضافية» وبعدها «تشغيل على أي حال». يطلع لأن لقطة ما عليها توقيع مدفوع للحين.
+3. سجّل دخولك بقوقل أو ديسكورد أو اسم مستخدم.
 
-**تحتاج:** ويندوز 10 أو 11 (64 بت)، وكرت شاشة فيه مسجّل فيديو. أغلب الكروت من آخر عشر سنين فيها.
+يحتاج ويندوز 10 أو 11 (64 بت) وكرت إنفيديا أو إي إم دي أو إنتل من آخر عشر سنين تقريبًا. التحديثات تنزل لحالها.
 
 ## الأزرار
 
 | الزر | وش يسوي |
 |---|---|
-| <kbd>F8</kbd> | احفظ آخر الدقائق |
-| <kbd>F9</kbd> | ابدأ أو وقّف تسجيل فيديو |
-| <kbd>F7</kbd> | صورة للشاشة |
-| <kbd>F6</kbd> | علامة |
-| «Laqta, clip that» | احفظ آخر الدقائق بصوتك |
-| «Laqta, shoot that» | صورة للشاشة بصوتك |
+| <kbd>F8</kbd> | يحفظ آخر الدقائق |
+| <kbd>F7</kbd> | يصوّر الشاشة |
+| <kbd>F6</kbd> | يحط علامة |
+| <kbd>F9</kbd> | يبدأ تسجيل عادي ويوقفه |
 
 تقدر تغيّرها من الإعدادات.
 
-## الخصوصية
+## خربت عليك؟
 
-مقاطعك تبقى في جهازك، وما ترتفع لأي مكان إلا إذا أرسلتها أنت. التفاصيل في [صفحة الخصوصية](https://ldo2x.github.io/laqta/privacy.html).
+قل لي في [سيرفر ديسكورد](https://discord.gg/dQ4j5TeGTr) أو افتح [بلاغ هنا](https://github.com/ldo2x/laqta/issues/new/choose). والأفضل من داخل لقطة: الإعدادات ثم «تواصل معنا»، لأن سجل البرنامج يوصلني معها.
 
-## مشكلة أو اقتراح؟
-
-افتح [بلاغ جديد](https://github.com/ldo2x/laqta/issues/new/choose). وإذا تقدر، أرفق مجلد السجلات: تلقاه في الإعدادات ← «عن لقطة» ← «سجلات المحرك».
+مقاطعك في جهازك، وما تطلع منه إلا إذا أرسلتها أنت. الباقي في [صفحة الخصوصية](https://ldo2x.github.io/laqta/privacy.html).
 
 ---
 
@@ -73,12 +64,17 @@
 
 ## Laqta (English)
 
-A game clip recorder for Windows. It records quietly in the background; press one key and it saves the last minutes, with your mic, voice chat and game sound on separate tracks. Free, no ads.
+A free game recorder for Windows, still in beta. Leave it running while you play and press <kbd>F8</kbd> when something good happens: the last few minutes (1 to 60) are saved on your PC.
 
-- [Download the latest release](https://github.com/ldo2x/laqta/releases/latest) · [Website](https://ldo2x.github.io/laqta/) · [Brand](https://ldo2x.github.io/laqta/brand/)
-- Windows 10 or 11 (64-bit) and a graphics card with a video encoder (NVIDIA, AMD or Intel).
-- SmartScreen may warn on first run because the app isn't code-signed yet: choose **More info → Run anyway**.
-- Features: say “Laqta, clip that” or “Laqta, shoot that” (offline), a replay buffer from 1 minute to 1 hour, three audio tracks at 0–300% each, a mic noise filter, markers (and automatic ones when your voice jumps), albums by drag and drop, a lane timeline editor (a cutter to split, delete and reorder pieces, speed, vertical crop, text, merge, sound only), Discord-sized export, per-game settings, and automatic updates.
-- Problems or ideas: [open an issue](https://github.com/ldo2x/laqta/issues/new/choose).
+[Download](https://github.com/ldo2x/laqta/releases/latest) · [Website](https://ldo2x.github.io/laqta/?lang=en) · [Discord server](https://discord.gg/dQ4j5TeGTr)
+
+- Two kills in a row save themselves in Deadlock, League of Legends, Marvel Rivals and Overwatch. Rocket League goals too, once you turn them on.
+- Say “Laqta, clip that” and it saves. The listening happens on your PC, and you can switch it off.
+- Your mic, Discord and the game are on separate tracks, so you can change the levels later.
+- An editor, captions, a screenshot editor, and clips shrunk to fit Discord’s free 20 MB.
+- Needs Windows 10 or 11 (64-bit) and an NVIDIA, AMD or Intel card from roughly the last ten years.
+- Windows may show a blue warning because Laqta doesn’t have a paid signature yet: **More info**, then **Run anyway**.
+
+Something broke? Tell me on Discord or [open an issue](https://github.com/ldo2x/laqta/issues/new/choose).
 
 Built with [FFmpeg](https://ffmpeg.org) (LGPL), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (MIT/Apache-2.0) and [RNNoise](https://github.com/xiph/rnnoise) for the mic cleaning, and [LiveKit's wakeword encoder](https://github.com/livekit/livekit-wakeword) (Apache-2.0) with [tract](https://github.com/sonos/tract) (MIT/Apache-2.0) for the voice commands.

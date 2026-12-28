@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لقطة: برنامج تسجيل الألعاب لويندوز</title>
-<meta name="description" content="لقطة تسجّل لعبك في الخلفية، وتحفظ آخر الدقائق لمن تضغط F8. المايك وديسكورد واللعبة كل واحد في مسار صوت. مجانية وبدون إعلانات.">
+<meta name="description" content="برنامج مجاني يسجّل لعبك وأنت تلعب. تضغط F8 وتنحفظ آخر الدقائق، والقتلات في ديدلوك وليق وأوفرواتش ومارفل رايفلز تنحفظ لحالها.">
 <meta name="theme-color" content="#05090D">
 <link rel="canonical" href="https://ldo2x.github.io/laqta/">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
   <a class="brand" href="./" aria-label="لقطة" data-en-label="Laqta"><span data-mark></span><span data-word></span></a>
   <a class="far" href="#app" data-en="The app">البرنامج</a>
   <a class="far" href="#compare" data-en="Compare">المقارنة</a>
-  <a class="far" href="brand/" data-en="Brand">الهوية</a>
+  <a class="far" href="#server" data-en="Discord">ديسكورد</a>
   <button class="lang" type="button" lang="en">English</button>
   <a class="btn sm" href="https://github.com/ldo2x/laqta/releases/download/v0.35.3/Laqta_0.35.3_x64-setup.exe" data-en="Download">نزّلها</a>
 </header>
@@ -37,9 +37,9 @@
   <video id="film" poster="media/hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="hero-in">
     <h1 data-en="Save the last <span class='kept'>5 minutes</span> of your game">احفظ آخر <span class="kept">5 دقائق</span> من لعبك</h1>
-    <p data-en="Laqta records in the background while you play. Press <b>F8</b> and the last few minutes become a clip.">لقطة تسجّل في الخلفية وأنت تلعب. اضغط <b>F8</b> وتطلع لك آخر الدقائق مقطع جاهز.</p>
+    <p data-en="Leave it running while you play. When something good happens, press <b>F8</b> and the last few minutes are saved on your PC.">خلّها شغالة وأنت تلعب. لمن يصير شي تبغاه، اضغط <b>F8</b> وتلقى آخر الدقائق محفوظة في جهازك.</p>
     <a class="btn" href="https://github.com/ldo2x/laqta/releases/download/v0.35.3/Laqta_0.35.3_x64-setup.exe"><span data-en="Download for Windows">نزّل لقطة لويندوز</span><small>83 MB</small></a>
-    <span class="free" data-en="Free, no ads">مجانية وبدون إعلانات</span>
+    <span class="free" data-en="Free, no ads, still in beta">مجانية وما فيها إعلانات، ولسه بيتا</span>
   </div>
   <div class="press">
     <button id="press" type="button" aria-label="جرّب حفظ آخر 5 دقائق" data-en-label="Try saving the last 5 minutes"><span data-en="Press">اضغط</span> <kbd>F8</kbd></button>
@@ -51,86 +51,88 @@
 <section class="dial" id="time">
   <div class="dial-h">
     <h2 data-en="How many minutes should it save?">كم دقيقة تبغى تحفظ؟</h2>
-    <p data-en="From 1 minute to an hour. Change it in the settings, or set a different length for each game.">من دقيقة لين ساعة. تغيّرها من الإعدادات، وتقدر تحط لكل لعبة مدة مختلفة.</p>
+    <p data-en="The least is 1 minute, the most is an hour. If one game has long rounds, give that game its own length.">أقلها دقيقة وأكثرها ساعة. ولو عندك لعبة قيمها طويل، حط لها مدة لحالها.</p>
   </div>
   <div class="dial-n"><output id="mins" for="len">5</output><span id="unit">دقائق</span></div>
   <div class="bars" dir="ltr"><div id="bars" aria-hidden="true"></div><input id="len" type="range" min="1" max="60" value="56" aria-label="كم دقيقة ترجع" data-en-label="How many minutes back"></div>
   <div class="ends" dir="ltr" aria-hidden="true"><span data-en="an hour ago">قبل ساعة</span><span data-en="now">الحين</span></div>
 </section>
 
-<section class="app" id="app">
-  <div class="win" aria-hidden="true"><div class="pane"><img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="" width="1920" height="1200" class="on"><img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="" width="1920" height="1200" loading="lazy"></div></div>
-  <div class="steps">
-    <article class="on">
-      <h2 data-en="Home screen">الشاشة الرئيسية</h2>
-      <p data-en="Open Laqta and your latest clip is there. Scroll down once to bring up the earlier ones.">تفتح لقطة ويطلع لك آخر مقطع حفظته. لف العجلة لتحت ويظهر صف المقاطع اللي قبله.</p>
-      <img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="الشاشة الرئيسية: آخر لقطة تملا النافذة" data-en-label="Home: the latest clip fills the window" width="1920" height="1200" loading="lazy">
-    </article>
-    <article>
-      <h2 data-en="Library">المكتبة</h2>
-      <p data-en="Clips from the same play session are kept together, and you can filter by game. Drag one clip onto another to make an album.">مقاطع كل جلسة لعب مجموعة مع بعض، وتقدر تصفّيها حسب اللعبة. وإذا سحبت مقطع فوق مقطع ثاني يصيرون ألبوم.</p>
-      <img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="كل اللقطات مرتبة حسب اللعبة" data-en-label="All clips, sorted by game" width="1920" height="1200" loading="lazy">
-    </article>
-    <article>
-      <h2 data-en="Editor">التعديل</h2>
-      <p data-en="Trim, split and reorder, change the speed, zoom in on part of the picture and add text. The original clip isn’t deleted.">تقص المقطع وتقسمه وترتب القطع، وتغيّر السرعة، وتكبّر على جزء من الصورة، وتكتب عليها. المقطع الأصلي ما ينحذف.</p>
-      <img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="التعديل: الصورة وكل صوت في مسار" data-en-label="Editing: the picture and each sound on its own lane" width="1920" height="1200" loading="lazy">
-    </article>
-    <article>
-      <h2 data-en="Sharing">الإرسال</h2>
-      <p data-en="Discord won’t take large files, so Laqta shrinks the clip until it uploads. There is also a vertical version for TikTok and Shorts, or you can take the original file.">ديسكورد ما يقبل الملفات الكبيرة، فلقطة تصغّر المقطع لين ينرفع. وفيه نسخة بالطول لتيك توك وشورتس، أو خذ الملف الأصلي.</p>
-      <img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="الإرسال: ديسكورد أو الجوال أو الملف الأصلي" data-en-label="Sending: Discord, a phone, or the original file" width="1920" height="1200" loading="lazy">
-    </article>
+<section class="shout" id="auto">
+  <video data-src="media/ward.mp4" poster="media/ward.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="auto">
+    <h2 data-en="When you can’t reach the button">إذا ما لحقت على الزر</h2>
+    <dl class="spec">
+      <div><dt data-en="Two kills in a row">قتلتين ورا بعض</dt><dd data-en="The clip saves itself, with a marker on every kill. Works in Deadlock, League of Legends, Marvel Rivals and Overwatch.">ينحفظ المقطع لحاله، وعلى كل قتلة علامة. في ديدلوك وليق أوف ليجندز ومارفل رايفلز وأوفرواتش.</dd></div>
+      <div><dt data-en="A goal in Rocket League">هدف في روكيت ليق</dt><dd data-en="Same thing, but it’s off at first. Turn it on in the settings.">نفس الشي، بس تجي مقفلة. شغّلها من الإعدادات.</dd></div>
+      <div><dt data-en="You say “Laqta, clip that”">قلت <bdi dir="ltr" lang="en">“Laqta, clip that”</bdi></dt><dd data-en="It hears you through the mic and saves. English only for now.">تسمعك من المايك وتحفظ. بالإنجليزي بس للحين.</dd></div>
+      <div><dt data-en="You scream or laugh">صرخت أو ضحكت</dt><dd data-en="Nothing gets saved for that, but the spot is marked in the clip, so you find it when you’re cutting.">هذي ما تحفظ مقطع، بس تنحط علامة على مكانها وتلقاها وأنت تقص.</dd></div>
+      <div><dt data-en="A Steam achievement">إنجاز في ستيم</dt><dd data-en="You get a screenshot of it, or a clip if you prefer.">تنحفظ لك صورته، أو مقطع إذا تبغى.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="sound" id="sound">
   <div class="sound-h">
-    <h2 data-en="Three audio tracks">ثلاث مسارات صوت</h2>
-    <p data-en="Your mic, voice chat and the game are recorded separately, so if voice chat drowns you out you can turn it down later. Try muting one here.">المايك وديسكورد واللعبة كل واحد في مسار، فلو كان صوت ديسكورد مغطي عليك في المقطع تقدر توطّيه بعدين. جرّب تكتم واحد من الأزرار هنا.</p>
+    <h2 data-en="You, your friends and the game, each on its own">صوتك والشباب واللعبة، كل واحد لحاله</h2>
+    <p data-en="If a friend is louder than you in the clip, turn down only their side after it’s saved. Press any of these three and see.">إذا خويك مغطي على صوتك في المقطع، وطّيه هو بس. تقدر بعد ما ينحفظ. اضغط على أي واحد من الثلاثة وشوف.</p>
   </div>
   <div class="lanes">
     <div class="lane" style="--c:#FFC53D"><button type="button" aria-pressed="true"><i></i><span data-en="Your mic">المايك</span></button><canvas aria-hidden="true"></canvas></div>
     <div class="lane" style="--c:#9DB4D6"><button type="button" aria-pressed="true"><i></i><span data-en="Friends">الشباب</span></button><canvas aria-hidden="true"></canvas></div>
     <div class="lane" style="--c:#A9CDBB"><button type="button" aria-pressed="true"><i></i><span data-en="The game">اللعبة</span></button><canvas aria-hidden="true"></canvas></div>
   </div>
-  <button class="clean" type="button" aria-pressed="false" id="clean"><i></i><span data-en="Remove fan and keyboard noise from the mic">تنقية المايك من صوت المروحة والكيبورد</span></button>
+  <button class="clean" type="button" aria-pressed="false" id="clean"><i></i><span data-en="Take the fan and the keyboard out of your mic">شيل صوت المروحة والكيبورد من المايك</span></button>
 </section>
 
-<section class="shout" id="shout">
-  <video data-src="media/ward.mp4" poster="media/ward.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div>
-    <h2 data-en="Automatic markers">علامات تلقائية</h2>
-    <p data-en="If you shout or laugh out loud, Laqta marks that point in the clip so you don’t have to search for it. You can also add a marker yourself with <b>F6</b>.">إذا صرخت أو ضحكت بصوت عالي، لقطة تحط علامة على ذاك الوقت في المقطع عشان ما تقعد تدوّر عليه. وتقدر تحط علامة بنفسك من <b>F6</b>.</p>
+<section class="app" id="app">
+  <div class="win" aria-hidden="true"><div class="pane"><img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="" width="1920" height="1200" class="on"><img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="" width="1920" height="1200" loading="lazy"><img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="" width="1920" height="1200" loading="lazy"></div></div>
+  <div class="steps">
+    <article class="on">
+      <h2 data-en="Open it and your last clip is there">تفتحها وآخر مقطع قدامك</h2>
+      <p data-en="The video takes the whole window. Scroll down and the older ones come up.">الفيديو ماخذ النافذة كلها. لف العجلة لتحت وتطلع لك المقاطع اللي قبله.</p>
+      <img src="shots/ar-home.webp" data-en-src="shots/en-home.webp" alt="الشاشة الرئيسية: آخر لقطة تملا النافذة" data-en-label="Home: the latest clip fills the window" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Every play session together">كل جلسة لعب مع بعض</h2>
+      <p data-en="Pick a game and you only see its clips. For an album, drag one clip onto another.">اختر لعبة وتشوف مقاطعها بس. وإذا تبغى ألبوم، اسحب مقطع فوق مقطع.</p>
+      <img src="shots/ar-all.webp" data-en-src="shots/en-all.webp" alt="كل اللقطات مرتبة حسب اللعبة" data-en-label="All clips, sorted by game" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Cut it before you send it">قصّه قبل ما ترسله</h2>
+      <p data-en="Speed it up, zoom in on the corner where it happened, write on it. Laqta can also put what you said on the video as text. Read it over first, it gets words wrong sometimes. The original clip stays as it was.">سرّعه، كبّر على الزاوية اللي صار فيها الشي، اكتب عليه. وتقدر تخلي لقطة تكتب كلامكم على الفيديو، بس راجعه لأنها تغلط أحيانًا. والمقطع الأصلي يبقى مثل ما هو.</p>
+      <img src="shots/ar-edit.webp" data-en-src="shots/en-edit.webp" alt="التعديل: الصورة وكل صوت في مسار" data-en-label="Editing: the picture and each sound on its own lane" width="1920" height="1200" loading="lazy">
+    </article>
+    <article>
+      <h2 data-en="Send it on Discord without Nitro">أرسله في ديسكورد بدون نيترو</h2>
+      <p data-en="Discord takes 20 MB for free, so the clip is shrunk to fit. For TikTok and Shorts there’s a vertical one, and the full file is always yours.">ديسكورد المجاني حده 20 ميجا، فلقطة تصغّر المقطع لين يدخل. ولتيك توك وشورتس فيه مقاس بالطول، والملف الكامل موجود لو تبغاه.</p>
+      <img src="shots/ar-share.webp" data-en-src="shots/en-share.webp" alt="الإرسال: ديسكورد أو الجوال أو الملف الأصلي" data-en-label="Sending: Discord, a phone, or the original file" width="1920" height="1200" loading="lazy">
+    </article>
   </div>
 </section>
 
-<section class="more" id="more">
+<section class="server" id="server">
   <div>
-    <h2 data-en="Requirements and details">المتطلبات والتفاصيل</h2>
-    <dl class="spec">
-      <div><dt data-en="System">النظام</dt><dd data-en="Windows 10 or 11, 64-bit">ويندوز 10 أو 11، نسخة 64 بت</dd></div>
-      <div><dt data-en="Graphics card">كرت الشاشة</dt><dd data-en="NVIDIA, AMD or Intel, from roughly the last ten years">إنفيديا أو إي إم دي أو إنتل، من آخر عشر سنين تقريبًا</dd></div>
-      <div><dt data-en="Recording">التسجيل</dt><dd data-en="Runs on the graphics card. The last minutes are kept on disk, not in RAM">على كرت الشاشة، وآخر الدقائق تتخزن على الهارديسك مو في الرام</dd></div>
-      <div><dt data-en="Steam achievements">إنجازات ستيم</dt><dd data-en="Takes a screenshot when you unlock one. You can have it save a clip instead">تنحفظ صورة لمن ينفتح لك إنجاز، وتقدر تخليها مقطع</dd></div>
-      <div><dt data-en="Account">الحساب</dt><dd data-en="Google, Discord or a username">جوجل أو ديسكورد أو اسم مستخدم</dd></div>
-      <div><dt data-en="Updates">التحديثات</dt><dd data-en="Installed automatically">تنزل من نفسها</dd></div>
-    </dl>
+    <h2 data-en="Laqta’s Discord server">سيرفر لقطة في ديسكورد</h2>
+    <p data-en="Laqta is still in beta and I’m the one making it. If something breaks, or there’s something you want in it, come and tell me. I read everything.">لقطة لسه بيتا وأنا اللي أطوّرها. إذا خرب عليك شي، أو فيه شي تبغاه ينضاف، ادخل وقل لي. أقرأ كل اللي ينكتب.</p>
+    <p data-en="Whoever joins now gets the <b class='early'>من الأوائل</b> role (one of the first) and a channel where new things show up before they’re released. After the beta nobody gets it.">اللي يدخل الحين ياخذ رتبة <b class="early">من الأوائل</b>، ومعها قناة ينزل فيها الجديد قبل الكل. بعد البيتا ما تنعطى لأحد.</p>
+    <a class="btn" href="https://discord.gg/dQ4j5TeGTr" data-en="Join the server">ادخل السيرفر</a>
   </div>
-  <div>
-    <h2 data-en="Keys">الأزرار</h2>
-  <dl class="keys">
-    <div><dt><kbd>F8</kbd></dt><dd data-en="Save the last minutes">حفظ آخر الدقائق</dd></div>
-    <div><dt><kbd>F7</kbd></dt><dd data-en="Screenshot">صورة للشاشة</dd></div>
-    <div><dt><kbd>F6</kbd></dt><dd data-en="Marker">علامة</dd></div>
-    <div><dt><kbd>F9</kbd></dt><dd data-en="Start or stop recording">بدء التسجيل وإيقافه</dd></div>
-  </dl>
-    <p class="fine" data-en="You can change them in the settings.">تقدر تغيّرها من الإعدادات.</p>
-  </div>
+  <ul>
+    <li><b>السوالف</b><span data-en="Talk, mostly in Arabic">كلام عن لقطة وعن أي لعبة</span></li>
+    <li><b>مقاطعكم</b><span data-en="Post your clips">حط مقاطعك وشوف مقاطع غيرك</span></li>
+    <li><b lang="en">english</b><span data-en="For everyone who doesn’t speak Arabic">للي ما يتكلم عربي</span></li>
+    <li><b>مشاكل</b><span data-en="Something broke">شي خربان أو ما اشتغل</span></li>
+    <li><b>اقتراحات</b><span data-en="Ideas, and you can vote on them">أفكاركم، وتصوّتون عليها</span></li>
+    <li class="early"><b>قبل الكل</b><span data-en="Only for the first ones in">ما يشوفها إلا الأوائل والتسترز</span></li>
+  </ul>
 </section>
 
 <section class="vs" id="compare">
-  <h2 data-en="Compared with Medal and NVIDIA">مقارنة مع ميدال وإنفيديا</h2>
+  <div class="vs-h">
+    <h2 data-en="Laqta, Medal and NVIDIA">لقطة وميدال وإنفيديا</h2>
+    <p data-en="They have things Laqta doesn’t. Medal has a phone app, and NVIDIA doesn’t ask you to sign in. If you need one of those, go with them. The rest is in the table.">عندهم أشياء ما هي في لقطة: ميدال له تطبيق جوال، وإنفيديا ما تطلب منك حساب. إذا يهمك واحد منها فهم أنسب لك. والباقي في الجدول.</p>
+  </div>
   <div class="scroll" tabindex="0" role="region" aria-label="جدول المقارنة" data-en-label="Comparison table">
   <table>
     <thead><tr><td></td><th scope="col" class="us" data-en="Laqta">لقطة</th><th scope="col" lang="en">Medal</th><th scope="col" lang="en">NVIDIA App</th></tr></thead>
@@ -138,41 +140,53 @@
       <tr><th scope="row" data-en="Free, no ads">مجاني وبدون إعلانات</th><td class="us" data-en="Yes">نعم</td><td data-en="Ads on the free plan">المجاني فيه إعلانات</td><td data-en="Yes">نعم</td></tr>
       <tr><th scope="row" data-en="Graphics cards">كروت الشاشة</th><td class="us" data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA, AMD, Intel">إنفيديا، إي إم دي، إنتل</td><td data-en="NVIDIA only">إنفيديا بس</td></tr>
       <tr><th scope="row" data-en="Voice chat on its own track">صوت الشباب لحاله</th><td class="us" data-en="Yes">نعم</td><td data-en="Yes">نعم</td><td data-en="No: game and mic only">لا، اللعبة والمايك بس</td></tr>
-      <tr><th scope="row" data-en="Editing">التعديل</th><td class="us" data-en="Timeline">تايم لاين كامل</td><td data-en="Timeline">تايم لاين</td><td data-en="A basic trim">قص بسيط</td></tr>
-      <tr><th scope="row" data-en="Sending to Discord">الإرسال لديسكورد</th><td class="us" data-en="Shrinks the file to fit">يصغّر الملف لين ينقبل</td><td data-en="A link to its site">رابط لموقعهم</td><td data-en="The full file">الملف كامل</td></tr>
+      <tr><th scope="row" data-en="Editing">التعديل</th><td class="us" data-en="Timeline">تايم لاين</td><td data-en="Timeline">تايم لاين</td><td data-en="A basic trim">قص بسيط</td></tr>
+      <tr><th scope="row" data-en="Sending to Discord">الإرسال لديسكورد</th><td class="us" data-en="Shrinks the file to fit">تصغّر الملف لين يدخل</td><td data-en="A link to its site">رابط لموقعهم</td><td data-en="The full file">الملف كامل</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fine" data-en="Based on each company’s website up to November 2026. Medal, NVIDIA and the game names are trademarks of their owners. Laqta is not affiliated with them.">المعلومات من مواقع الشركات لين نوفمبر 2026. ميدال وإنفيديا وأسماء الألعاب علامات تجارية لأصحابها، ولقطة ما تتبع لأي أحد منهم.</p>
+  <p class="fine" data-en="Based on each company’s website up to December 2026. Medal, NVIDIA and the game names are trademarks of their owners. Laqta is not affiliated with them.">المعلومات من مواقعهم لين ديسمبر 2026. ميدال وإنفيديا وأسماء الألعاب علامات تجارية لأصحابها، ولقطة ما لها علاقة فيهم.</p>
 </section>
 
-<section class="setup safe" id="safe">
-  <h2 data-en="Is Laqta safe?">هل لقطة آمنة؟</h2>
+<section class="more" id="before">
   <div>
-    
-    <p data-en="Your clips and your voice are saved only on your PC. <a href='privacy.html'>What we keep and what we don’t</a>.">مقاطعك وصوتك ينحفظون على جهازك بس. <a href="privacy.html">وش نحفظ ووش ما نحفظ</a>.</p>
-    <p data-en="Got the file from somewhere else? Its SHA-256 fingerprint should be this one for version 0.35.3:">جاك الملف من مكان ثاني؟ لازم تكون بصمته (SHA-256) نفس هذي، للنسخة 0.35.3:</p>
-    <code dir="ltr">496a5b6e1f67536869af4b81c209bdf0ca7719f9d19332d2f5bff47d8bc74f2e</code>
+    <h2 data-en="Before you download">قبل ما تنزّلها</h2>
+    <dl class="spec">
+      <div><dt data-en="Windows">ويندوز</dt><dd data-en="10 or 11, 64-bit. No Mac or Linux.">10 أو 11، نسخة 64 بت. ماك ولينكس لا.</dd></div>
+      <div><dt data-en="Graphics card">كرت الشاشة</dt><dd data-en="NVIDIA, AMD or Intel from roughly the last ten years. The card does the recording, and the last minutes wait on your disk, not in RAM.">إنفيديا أو إي إم دي أو إنتل من آخر عشر سنين تقريبًا. الكرت هو اللي يسجّل، وآخر الدقائق على الهارديسك مو في الرام.</dd></div>
+      <div id="install"><dt data-en="A blue Windows warning">تحذير أزرق من ويندوز</dt><dd data-en="Shows up because Laqta doesn’t have a paid signature yet. Press <b>More info</b>, then <b>Run anyway</b>.">يطلع لأن لقطة ما عليها توقيع مدفوع للحين. اضغط <b>«معلومات إضافية»</b> وبعدها <b>«تشغيل على أي حال»</b>.</dd></div>
+      <div><dt data-en="Sign-in">تسجيل الدخول</dt><dd data-en="Needed: Google, Discord or a username.">لازم تسجّل، بقوقل أو ديسكورد أو اسم مستخدم.</dd></div>
+      <div id="safe"><dt data-en="Your clips and your voice">مقاطعك وصوتك</dt><dd data-en="They stay on your PC unless you send them. Laqta sends us your PC’s specs and how many errors it had, once a day. <a href='privacy.html'>Privacy page</a>.">في جهازك، وما تطلع منه إلا إذا أرسلتها أنت. اللي ترسله لقطة لنا مواصفات الجهاز وعدد الأعطال، مرة باليوم. <a href="privacy.html">صفحة الخصوصية</a>.</dd></div>
+      <div><dt data-en="Exclusive fullscreen games">ألعاب ملء الشاشة الحصري</dt><dd data-en="The save notice can’t show on top of them, you only hear it. Borderless windowed fixes that.">تنبيه الحفظ ما يطلع فوقها، تسمع صوته بس. خلّ اللعبة «نافذة بدون حدود» ويطلع.</dd></div>
+      <div><dt data-en="Updates">التحديثات</dt><dd data-en="Come by themselves.">تنزل لحالها.</dd></div>
+      
+      <div><dt data-en="File fingerprint">بصمة الملف</dt><dd><span data-en="If you got the file from a friend, version 0.35.3 should have this SHA-256:">إذا جاك الملف من واحد، تأكد إن بصمته (SHA-256) نفس بصمة النسخة 0.35.3:</span><code dir="ltr">496a5b6e1f67536869af4b81c209bdf0ca7719f9d19332d2f5bff47d8bc74f2e</code></dd></div>
+    </dl>
   </div>
-</section>
-
-<section class="setup" id="install">
-  <h2 data-en="If Windows shows a warning during setup">إذا طلع لك تحذير من ويندوز وقت التثبيت</h2>
   <div>
-    <p data-en="It appears because Laqta isn’t code-signed yet. Press <b>More info</b>, then <b>Run anyway</b>.">يطلع لأن لقطة ما عليها توقيع مدفوع للحين. اضغط <b>«معلومات إضافية»</b> وبعدها <b>«تشغيل على أي حال»</b>.</p>
+    <h2 data-en="The keys">الأزرار</h2>
+  <dl class="keys">
+    <div><dt><kbd>F8</kbd></dt><dd data-en="Saves the last minutes">تحفظ آخر الدقائق</dd></div>
+    <div><dt><kbd>F7</kbd></dt><dd data-en="Takes a screenshot">تصوّر الشاشة</dd></div>
+    <div><dt><kbd>F6</kbd></dt><dd data-en="Puts a marker">تحط علامة</dd></div>
+    <div><dt><kbd>F9</kbd></dt><dd data-en="Starts a normal recording, and stops it">تبدأ تسجيل عادي وتوقفه</dd></div>
+  </dl>
+    <p class="fine" data-en="If a game already uses one of them, change it in the settings.">إذا لعبتك تستخدم واحد منها، غيّره من الإعدادات.</p>
   </div>
 </section>
 
 <section class="end" id="get">
   <div class="end-m" data-mark></div>
   <div class="end-in">
-    <h2 data-en="Download Laqta">تنزيل لقطة</h2>
-    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.35.3/Laqta_0.35.3_x64-setup.exe"><span data-en="Get version 0.35.3">نزّل النسخة 0.35.3</span><small>83 MB</small></a>
+    <h2 data-en="Download Laqta">نزّل لقطة</h2>
+    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.35.3/Laqta_0.35.3_x64-setup.exe"><span data-en="Version 0.35.3">النسخة 0.35.3</span><small>83 MB</small></a>
+    <a class="too" href="https://discord.gg/dQ4j5TeGTr" data-en="or join the Discord server">أو ادخل سيرفر ديسكورد</a>
   </div>
 </section>
 </main>
 
 <footer class="foot">
+  <a href="https://discord.gg/dQ4j5TeGTr" data-en="Discord">ديسكورد</a>
   <a href="brand/" data-en="Brand">الهوية البصرية</a>
   <a href="privacy.html" data-en="Privacy">الخصوصية</a>
   <a href="https://github.com/ldo2x/laqta/releases" data-en="What’s new">الجديد</a>
