@@ -78,6 +78,13 @@
   // ---- films further down load when near and rest when out of sight ----
   if (!still && !saver) $$('video[data-src]').forEach((v) => seen(v, (y) => { if (y) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '300px 0px' }));
 
+  // ---- a download was pressed: what comes next, and the way to the server ----
+  const got = $('#got'), win = /Windows/.test(navigator.userAgent);
+  got.classList.toggle('other', !win);
+  if (!win) got.setAttribute('aria-labelledby', 'got-n');
+  if (got.showModal) $$('[data-dl]').forEach((a) => a.addEventListener('click', (e) => { if (!win) e.preventDefault(); if (!got.open) got.showModal(); }));
+  got.addEventListener('click', (e) => { if (e.target === got) got.close(); });
+
   // ---- the mark closes on the last word ----
   seen($('.end'), (v) => $('.end').classList.toggle('shut', v), { threshold: .35 });
   L.start();

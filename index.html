@@ -29,7 +29,7 @@
   <a class="far" href="#compare" data-en="Compare">المقارنة</a>
   <a class="far" href="#server" data-en="Discord">ديسكورد</a>
   <button class="lang" type="button" lang="en">English</button>
-  <a class="btn sm" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe" data-en="Download">نزّلها</a>
+  <a class="btn sm" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe" data-dl data-en="Download">نزّلها</a>
 </header>
 
 <main>
@@ -38,7 +38,7 @@
   <div class="hero-in">
     <h1 data-en="Save the last <span class='kept'>5 minutes</span> of your game">احفظ آخر <span class="kept">5 دقائق</span> من لعبك</h1>
     <p data-en="Leave it running while you play. When something good happens, press <b>F8</b> and the last few minutes are saved on your PC.">خلّها شغالة وأنت تلعب. لمن يصير شي تبغاه، اضغط <b>F8</b> وتلقى آخر الدقائق محفوظة في جهازك.</p>
-    <a class="btn" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe"><span data-en="Download for Windows">نزّل لقطة لويندوز</span><small>83 MB</small></a>
+    <a class="btn" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe" data-dl><span data-en="Download for Windows">نزّل لقطة لويندوز</span><small>83 MB</small></a>
     <span class="free" data-en="Free, no ads, still in beta">مجانية وما فيها إعلانات، ولسه بيتا</span>
   </div>
   <div class="press">
@@ -179,7 +179,7 @@
   <div class="end-m" data-mark></div>
   <div class="end-in">
     <h2 data-en="Download Laqta">نزّل لقطة</h2>
-    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe"><span data-en="Version 0.36.0">النسخة 0.36.0</span><small>83 MB</small></a>
+    <a class="btn ink" href="https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe" data-dl><span data-en="Version 0.36.0">النسخة 0.36.0</span><small>83 MB</small></a>
     <a class="too" href="https://discord.gg/dQ4j5TeGTr" data-en="or join the Discord server">أو ادخل سيرفر ديسكورد</a>
   </div>
 </section>
@@ -194,6 +194,33 @@
   <a href="https://github.com/ldo2x/laqta" data-en="GitHub">قيتهب</a>
   <span dir="ltr">ldo2x</span>
 </footer>
+<dialog class="got" id="got" aria-labelledby="got-h" autofocus>
+  <form method="dialog"><button class="x" aria-label="إغلاق" data-en-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="got-h">
+    <i data-mark></i>
+    <div class="on-win">
+      <h2 id="got-h" data-en="Laqta is downloading">لقطة تنزل الحين</h2>
+      <p data-en="When it’s done, open the file from your Downloads folder. Didn’t start? <a href='https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe'>Press here</a>.">إذا خلصت، افتح الملف من مجلد التنزيلات. ما بدأ التنزيل؟ <a href='https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe'>اضغط هنا</a>.</p>
+    </div>
+    <div class="off-win">
+      <h2 id="got-n" data-en="You need a Windows PC">تحتاج كمبيوتر ويندوز</h2>
+      <p data-en="Laqta only runs on Windows. Open this page on your PC, or <a href='https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe'>download the file here</a> anyway.">لقطة تشتغل على ويندوز بس. افتح الموقع من الكمبيوتر، أو <a href='https://github.com/ldo2x/laqta/releases/download/v0.36.0/Laqta_0.36.0_x64-setup.exe'>نزّل الملف هنا</a> وانقله.</p>
+    </div>
+  </div>
+  <div class="got-w on-win">
+    <h3 data-en="If Windows shows a warning">إذا طلع لك تحذير من ويندوز</h3>
+    <figure><img src="shots/warn-1.webp" width="532" height="185" loading="lazy" alt="مكان «معلومات إضافية» في التحذير" data-en-label="Where More info is in the warning"><figcaption data-en="Press <b>More info</b>">اضغط <b>«معلومات إضافية»</b></figcaption></figure>
+    <figure><img src="shots/warn-2.webp" width="532" height="185" loading="lazy" alt="مكان «تشغيل على أي حال» في التحذير" data-en-label="Where Run anyway is in the warning"><figcaption data-en="Then <b>Run anyway</b>">وبعدها <b>«تشغيل على أي حال»</b></figcaption></figure>
+  </div>
+  <div class="got-d">
+    <div>
+      <h3 data-en="Join Laqta’s Discord server">ادخل سيرفر لقطة في ديسكورد</h3>
+      <p data-en="If you get stuck, I’ll help you there. Whoever joins now gets the <b class='early'>من الأوائل</b> role (one of the first).">إذا وقف معك شي أساعدك هناك. واللي يدخل الحين ياخذ رتبة <b class="early">من الأوائل</b>.</p>
+    </div>
+    <a class="btn" href="https://discord.gg/dQ4j5TeGTr" target="_blank" rel="noopener" data-en="Join the server">ادخل السيرفر</a>
+  </div>
+</dialog>
+
 <script src="mark.js"></script>
 <script src="site.js"></script>
 </body>

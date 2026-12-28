@@ -131,6 +131,29 @@ tbody td{color:var(--ash)}
 .end:not(.shut) .dot{transform:scale(0)}
 .foot{background:var(--void)}
 
+/* after a download is pressed */
+.got{--early:#E0915A;margin:auto;width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:24px;background:var(--steel);color:var(--silver);box-shadow:inset 0 0 0 1px var(--line),0 40px 120px rgba(0,0,0,.6)}
+.got:focus{outline:0}
+.got::backdrop{background:rgba(5,9,13,.78)}
+.got[open]{animation:got .4s var(--out)}.got[open]::backdrop{animation:got-b .25s}
+@keyframes got{from{opacity:0;transform:translateY(22px)}}@keyframes got-b{from{opacity:0}}
+.got .x{position:absolute;inset-block-start:16px;inset-inline-end:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ash);transition:color .2s,background .2s}
+.got .x:hover{color:#fff;background:rgba(214,224,232,.1)}
+.got-h{display:flex;gap:22px;align-items:flex-start;padding:36px 76px 28px 36px}[dir=rtl] .got-h{padding:36px 36px 28px 76px}
+.got-h .mk{width:46px;height:46px;color:var(--gold);margin-top:4px}
+.got[open] .q{animation:got-q .7s .12s var(--out) backwards}.got[open] .mk .dot{animation:got-dot .5s .3s var(--out) backwards}
+.got .q0{--q:34px,-34px}.got .q1{--q:-34px,34px}.got .q2{--q:34px,34px}.got .q3{--q:-34px,-34px}
+@keyframes got-q{from{opacity:0;transform:translate(var(--q))}}@keyframes got-dot{from{transform:scale(0)}}
+.got h2{font-size:38px;font-weight:400}.got h3{font-size:22px;font-weight:500}
+.got p{margin-top:.35em;font-size:19px}.got-h a{color:var(--gold)}
+.got-w{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:0 36px 30px}.got-w h3{grid-column:1/-1}
+.got figure{margin:0}.got img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.got figcaption{margin-top:9px;font-size:18px}.got figcaption b{color:var(--paper)}
+.got-d{display:flex;gap:18px 32px;align-items:center;justify-content:space-between;padding:26px 36px 30px;border-top:1px solid var(--line)}
+.got .early{color:var(--early)}.got-d .btn{flex:none}
+.got:not(.other) .off-win,.got.other .on-win{display:none}
+@media (max-width:640px){.got-h,[dir=rtl] .got-h{flex-direction:column;gap:14px;padding:26px 22px 22px}.got h2{font-size:32px}.got-w{grid-template-columns:1fr;padding:0 22px 24px}.got-d{flex-direction:column;align-items:stretch;padding:22px}.got-d .btn{justify-content:center}}
+
 @media (max-width:900px){
   .hero-in{top:92px}.hero h1{font-size:clamp(46px,13.4vw,92px)}
   .hero video{object-position:46% 100%}
